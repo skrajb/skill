@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="icon.ico">
+<meta charset="UTF-8">
+<script src="protect.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Exercises | Smartech Typing Tutor</title>
+<script src="themes.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="shell.css">
+<style>
+html, body { height: 100%; margin: 0; }
+body { font-family: var(--font-body); background: var(--bg); display: flex; flex-direction: column; min-height: 100vh; }
+.te-wrap { width: 92%; max-width: 1100px; margin: 24px auto 40px; }
+.te-intro, .te-box {
+  background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--gold);
+  border-radius: 16px; box-shadow: var(--shadow-md); padding: 22px; margin-bottom: 18px;
+}
+.te-intro h2 { margin: 0 0 6px; border: none; padding: 0; color: var(--ink); }
+.te-intro p { margin: 0 0 12px; color: var(--muted); line-height: 1.55; font-size: 14.5px; }
+.te-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.te-facts li { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-size: 13.5px; color: var(--ink); }
+.te-facts b { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.te-title { margin: 0 0 6px; border: none; padding: 0; color: var(--ink); font-size: 1.5rem; }
+.te-desc { margin: 0 0 14px; color: var(--muted); line-height: 1.55; font-size: 14.5px; }
+.te-box h3 { margin: 0 0 12px; color: var(--ink); font-size: 1.05rem; }
+.te-lang { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 10px; padding: 8px 12px;
+  background: var(--bg); border-left: 4px solid var(--gold); border-radius: var(--radius-sm); font-size: 13px; color: var(--muted); }
+.te-lang:first-of-type { margin-top: 4px; }
+.te-lang-name { font-weight: 800; font-size: 15px; color: var(--ink); }
+.te-onlylang { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+.te-ex { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+/* Exercise card: document icon, "Exercise N" + language, round play button on the right */
+.te-ex .exercise-btn {
+  --xc: var(--accent, var(--ink));
+  margin: 0; font-size: inherit;
+  display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; text-align: left; font-family: inherit;
+  background: var(--card); color: var(--ink); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 12px;
+  box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease, color .15s ease;
+}
+.te-ex .exercise-btn .xi { flex: none; width: 30px; height: 30px; color: var(--xc); }
+.te-ex .exercise-btn .xt { flex: 1; min-width: 0; display: block; }
+.te-ex .exercise-btn .xt b { display: block; font-size: .98rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.te-ex .exercise-btn .xt small { display: block; margin-top: 2px; font-size: .78rem; font-weight: 500; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.te-ex .exercise-btn .xp { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--xc); color: var(--xc); transition: background .15s ease, color .15s ease; }
+.te-ex .exercise-btn .xp svg { width: 14px; height: 14px; margin-left: 2px; }
+.te-ex .exercise-btn:hover:not(.te-off), .te-ex .exercise-btn:focus-visible:not(.te-off) {
+  transform: translateY(-2px); border-color: var(--xc); box-shadow: 0 10px 22px rgba(0,0,0,.12); outline: none;
+}
+/* first exercise is the highlighted "start here" card, like the mock-up; any card fills the same way on hover */
+.te-ex .exercise-btn.te-first, .te-ex .exercise-btn:hover:not(.te-off), .te-ex .exercise-btn:focus-visible:not(.te-off) {
+  background: linear-gradient(135deg, var(--ink), var(--ink-700, var(--ink))); border-color: var(--ink); color: #fff;
+}
+.te-ex .exercise-btn.te-first .xi, .te-ex .exercise-btn:hover:not(.te-off) .xi, .te-ex .exercise-btn:focus-visible:not(.te-off) .xi { color: #fff; }
+.te-ex .exercise-btn.te-first .xt small, .te-ex .exercise-btn:hover:not(.te-off) .xt small, .te-ex .exercise-btn:focus-visible:not(.te-off) .xt small { color: rgba(255,255,255,.82); }
+.te-ex .exercise-btn.te-first .xp, .te-ex .exercise-btn:hover:not(.te-off) .xp, .te-ex .exercise-btn:focus-visible:not(.te-off) .xp { background: #fff; border-color: #fff; color: var(--ink); }
+/* heading card: icon + test name + "Choose an exercise" */
+.te-head { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
+.te-head-ico { flex: none; width: 54px; height: 54px; color: var(--ink); }
+.te-head-ico svg { width: 100%; height: 100%; }
+.te-head .te-title { margin: 0; line-height: 1.15; }
+.te-head .te-sub { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.te-head .te-desc { margin: 6px 0 0; }
+/* Languages of a multi-language test (e.g. English + Punjabi) sit side by side */
+.te-wrap.te-wide { max-width: 1200px; }
+.te-cols { display: grid; gap: 18px; align-items: start; }
+.te-col { min-width: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px 14px; }
+.te-col .te-lang { margin: 0 0 12px; background: var(--card); }
+.te-col .te-ex { grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+.te-col .te-ex .exercise-btn { padding: 12px 40px 12px 11px; gap: 9px; }
+.te-col .te-ex .exercise-btn .xi { width: 26px; height: 26px; }
+.te-col .te-ex .exercise-btn .xp { width: 28px; height: 28px; }
+@media (max-width: 720px) { .te-cols { grid-template-columns: 1fr !important; } }
+/* the Print button lives inside the right end of each card, so the card keeps its full width */
+.te-cell { position: relative; min-width: 0; }
+.te-cell .exercise-btn { width: 100%; padding-right: 44px; }
+.te-print { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; display: grid; place-items: center;
+  color: var(--muted); text-decoration: none; border-radius: 50%; transition: background .15s ease, color .15s ease; }
+.te-print svg { width: 17px; height: 17px; }
+.te-print:hover, .te-print:focus-visible { background: rgba(120,130,150,.22); color: var(--ink); outline: none; }
+.te-cell:hover .te-print, .te-cell:has(.te-first) .te-print { color: #fff; }
+.te-cell:hover .te-print:hover { background: rgba(255,255,255,.22); }
+.te-col .te-print { right: 5px; }
+.te-locked { background: #fff3cd; color: #664d03; border-radius: 10px; padding: 8px 12px; font-size: 13px; margin: 0 0 10px; }
+.te-locked a { color: inherit; font-weight: 700; }
+.te-ex .exercise-btn.te-off { opacity: .45; cursor: not-allowed; transform: none; }
+.te-empty { color: var(--muted); font-size: 14px; margin: 0; }
+.te-code { display: flex; gap: 8px; flex-wrap: wrap; }
+.te-code input {
+  flex: 1; min-width: 200px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+  font-size: 15px; letter-spacing: .05em; text-transform: uppercase; background: var(--card); color: var(--ink);
+}
+.te-btn { background: var(--ink); color: #fff; border: none; border-radius: 10px; padding: 12px 22px; font-weight: 700; cursor: pointer; font-size: .95rem; }
+.te-btn:disabled { opacity: .6; cursor: wait; }
+.te-until { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+/* Practice row on top: Keyboard Rows Practice, Speed Test, Mock Test (per language) */
+.te-prac { margin-bottom: 18px; }
+.te-prac-h { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.te-prac-h b { color: var(--ink); font-size: 15px; letter-spacing: 0; text-transform: none; }
+.te-prac-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.te-pc {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; text-decoration: none; color: var(--ink);
+  border: 1.5px solid var(--pc-mid); background: linear-gradient(135deg, var(--pc-soft), var(--card) 70%);
+  box-shadow: var(--shadow-sm); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.te-pc:hover, .te-pc:focus-visible { transform: translateY(-3px); border-color: var(--pc); box-shadow: 0 12px 24px var(--pc-mid); outline: none; }
+.te-pc svg { flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 12px; background: #fff; color: var(--pc); box-sizing: border-box; }
+.te-pc b { display: block; font-size: 15px; font-weight: 800; line-height: 1.2; }
+.te-pc small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+.te-pc.k { --pc: #3b4ec4; --pc-soft: #eef0ff; --pc-mid: #c7cdf7; }
+.te-pc.s { --pc: #c47a0a; --pc-soft: #fff5e0; --pc-mid: #f5d9a0; }
+.te-pc.m { --pc: #6d3fc4; --pc-soft: #f3edff; --pc-mid: #d9c9f7; }
+/* highlighted practice cards: solid colour, white text, bigger icon chip */
+.te-pc { color: #fff; border: none; padding: 18px 20px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--pc), var(--pc-dk)); box-shadow: 0 8px 20px var(--pc-mid); }
+.te-pc::after { content: ""; position: absolute; right: -26px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.12); pointer-events: none; }
+.te-pc svg { width: 46px; height: 46px; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
+.te-pc b { font-size: 16.5px; color: #fff; }
+.te-pc small { color: rgba(255,255,255,.88); font-size: 13px; }
+.te-pc:hover, .te-pc:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 28px var(--pc-mid); }
+.te-pc.k { --pc: #3b4ec4; --pc-dk: #2a37a0; --pc-mid: rgba(59,78,196,.38); }
+.te-pc.s { --pc: #e0900f; --pc-dk: #b86a00; --pc-mid: rgba(224,144,15,.42); }
+.te-pc.m { --pc: #7a48d6; --pc-dk: #5a2fa8; --pc-mid: rgba(122,72,214,.38); }
+@media (max-width: 720px) { .te-prac-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+    if (e.key === 'F12') e.preventDefault();
+    if (e.ctrlKey && e.shiftKey && e.key === 'I') e.preventDefault();
+    if (e.ctrlKey && e.key === 'u') e.preventDefault();
+    if (e.ctrlKey && e.key === 's') e.preventDefault();
+});
+</script>
+<script src="profile.js"></script>
+<script src="pagehead.js"></script>
+<script src="activation.js"></script>
+</head>
+<body>
+<div class="main">
+<div class="te-wrap" id="te"><p class="te-empty">Loading&hellip;</p></div>
+
+<script src="exercises.js"></script>
+<script src="tests.js"></script>
+<script>
+(function () {
+  var E = SmartechExercises, T = SmartechTests, esc = T.esc;
+  var root = document.getElementById("te");
+  var id = new URLSearchParams(location.search).get("id") || "";
+  var loading = true;
+
+
+  // Top row: Keyboard Rows Practice, Speed Test and Mock Test for the chosen language(s)
+  var PRAC = {
+    English: { tutor: "engtutor.html",   speed: "english", label: "English" },
+    Punjabi: { tutor: "pbitutor.html",   speed: "punjabi", label: "\u0A2A\u0A70\u0A1C\u0A3E\u0A2C\u0A40" },
+    Hindi:   { tutor: "hinditutor.html", speed: "hindi",   label: "\u0939\u093F\u0928\u094D\u0926\u0940" }
+  };
+  var PI = {
+    k: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="26" height="16" rx="3.2"/><path d="M8 13h.01M12 13h.01M16 13h.01M20 13h.01M24 13h.01M8 17h.01M24 17h.01" stroke-width="2.4"/><path d="M12 20.5h8"/></svg>',
+    s: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="6.4"/><circle cx="15" cy="17" r="1.8" fill="currentColor"/><path d="M15 17 26 6M21 5.5h5.5V11"/></svg>',
+    m: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h11l6 6v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M19 3v6h6"/><path d="M11 18l3.2 3.2L21 14.5"/><path d="M11 25.5h8"/></svg>'
+  };
+  // Heading icons (scales for courts, cap for universities, document otherwise) and the exercise-card icons
+  var HEAD_ICONS = {
+    scales: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v34M14 40h20M10 12h28"/><path d="M10 12 3.5 26a7 7 0 0 0 13 0L10 12ZM38 12l-6.5 14a7 7 0 0 0 13 0L38 12Z"/></svg>',
+    cap: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 9 21 10-21 10L3 19 24 9Z"/><path d="M11 25v9c3 4 8 6 13 6s10-2 13-6v-9M45 19v12"/></svg>',
+    doc: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h17l9 9v27a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M29 5v9h9M16 24h16M16 31h16M16 38h9"/></svg>'
+  };
+  var EX_ICON = '<svg class="xi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4"/><path d="M10.5 11h11M10.5 16h11M10.5 21h6"/></svg>';
+  var PRINT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>';
+  var EX_PLAY = '<span class="xp"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4L4.2 1.1A.8.8 0 0 0 3 1.8Z"/></svg></span>';
+  function practiceHtml(showLangs) {
+    var rows = showLangs.filter(function (L) { return PRAC[L]; });
+    if (!rows.length) rows = ["English"];
+    var named = rows.length > 1;
+    return '<div class="te-prac">' + rows.map(function (L) {
+      var P = PRAC[L];
+      return (named ? '<div class="te-prac-h"><b>' + P.label + '</b> ' + esc(L) + ' practice</div>' : "") +
+        '<div class="te-prac-grid">' +
+          '<a class="te-pc k" href="' + P.tutor + '">' + PI.k + '<span><b>Keyboard Rows Practice</b><small>Home, top &amp; bottom rows</small></span></a>' +
+          '<a class="te-pc s" href="speedtest.html?lang=' + P.speed + '">' + PI.s + '<span><b>Speed Test</b><small>WPM &amp; accuracy</small></span></a>' +
+         
+        '</div>';
+    }).join("") + '</div>';
+  }
+
+  function render() {
+    var t = E.testById(id);
+    if (!t) {
+      root.innerHTML = '<div class="te-box"><p class="te-empty">' + (loading ? "Loading\u2026" :
+        "This test was not found. <a href='tests.html'>Back to Test Centre</a>") + "</p></div>";
+      return;
+    }
+    var exs = E.testExercises(t.id);
+    var langs = (t.langs && t.langs.length) ? t.langs.slice() : [];
+    if (!langs.length) exs.forEach(function (e) { if (e.lang && langs.indexOf(e.lang) === -1) langs.push(e.lang); });
+    var multi = langs.length > 1;
+    root.className = "te-wrap" + (multi ? " te-wide" : "");
+    var ruleText = function (r) { return esc(T.summary(r).replace(/^\d+(\.\d+)? min \u00B7 /, "")); };
+    var facts = multi
+      ? "<li><b>Languages</b>" + esc(langs.join(" + ")) + "</li>" +
+        langs.map(function (L) { var r = T.ruleFor(t, L);
+          return "<li><b>" + esc(L) + "</b>" + esc(r.minutes) + " min &middot; " + ruleText(r) + "</li>"; }).join("")
+      : (langs.length ? "<li><b>Language</b>" + esc(langs[0]) + "</li>" : "") +
+        "<li><b>Time</b>" + esc(t.minutes) + " min</li>" +
+        "<li><b>Pass rule</b>" + ruleText(t) + "</li>";
+    var onlyQ = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+    var shown = multi && onlyQ ? langs.filter(function (g) { return String(g).toLowerCase() === onlyQ; }) : langs;
+    var html = practiceHtml(shown) +
+      '<div class="te-box" id="body"></div>';
+    // one card: the test heading (and its short description, if any) sit above the exercises
+    var hk = String(t.icon || "").toLowerCase();
+    if (!HEAD_ICONS[hk]) {
+      var hs = (t.id + " " + t.name).toLowerCase();
+      hk = /court|phhc|judic|\blaw\b/.test(hs) ? "scales" : /\buni\b|univers|college|school|educat|agri|academ/.test(hs) ? "cap" : "doc";
+    }
+    var head = '<div class="te-head"><span class="te-head-ico">' + HEAD_ICONS[hk] + '</span><div>' +
+      '<h2 class="te-title">' + esc(t.name) + '</h2><p class="te-sub">Choose an exercise</p>' +
+      (t.desc ? '<p class="te-desc">' + esc(t.desc) + "</p>" : "") + '</div></div>';
+    root.innerHTML = html;
+    var body = document.getElementById("body");
+
+    if (!T.isUnlocked(t)) {
+      var info = getActivationInfo(t.code);
+      body.innerHTML = head + '<h3>' + (info.expired ? "Your access has expired" : "Enter your access code") + '</h3>' +
+        '<div class="te-code"><input type="text" maxlength="40" placeholder="Activation code" autocomplete="off" spellcheck="false">' +
+        '<button class="te-btn" type="button">Activate</button></div>';
+      var input = body.querySelector("input"), btn = body.querySelector("button");
+      var go = function () {
+        if (btn.disabled) return;
+        btn.disabled = true; btn.textContent = "Checking\u2026";
+        T.unlock(t, input.value).then(function (r) {
+          if (r.reason === "EMPTY") alert("Please type your activation code.");
+          if (r.ok) { render(); return; }
+          btn.disabled = false; btn.textContent = "Activate";
+        });
+      };
+      btn.addEventListener("click", go);
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+      return;
+    }
+
+    body.innerHTML = head;
+    if (!exs.length) {
+      body.insertAdjacentHTML("beforeend", '<p class="te-empty">' + (loading ? "Loading exercises\u2026" : "No exercises have been added to this test yet.") + "</p>");
+    } else {
+      // One separate block per language (numbering starts again at 1 in each block)
+      var groups = langs.length ? langs : [""];
+      exs.forEach(function (e) { if (groups.indexOf(e.lang) === -1 && groups.indexOf("") === -1) groups.push(e.lang); });
+      // ?lang=Punjabi (from the home-screen card) shows just that language of a multi-language test
+      var only = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+      var pick = multi && only ? groups.filter(function (g) { return String(g).toLowerCase() === only; })[0] : "";
+      if (pick) {
+        groups = [pick];
+        body.insertAdjacentHTML("beforeend", '<p class="te-onlylang">Showing ' + esc(pick) + ' only &middot; <a href="testexercises.html?id=' + encodeURIComponent(t.id) + '">show all languages</a></p>');
+      }
+      var cols = null;
+      if (multi) {
+        cols = document.createElement("div");
+        cols.className = "te-cols";
+        cols.style.gridTemplateColumns = "repeat(" + Math.min(groups.length, 3) + ", minmax(0, 1fr))";
+        body.appendChild(cols);
+      }
+      groups.forEach(function (L) {
+        var list = exs.filter(function (e) { return !L || e.lang === L; });
+        if (!list.length && !multi) return;
+        // multi-language: one column per language; otherwise everything goes straight into the box
+        var target = body;
+        if (multi) {
+          target = document.createElement("div");
+          target.className = "te-col";
+          cols.appendChild(target);
+          var r = T.ruleFor(t, L);
+          target.insertAdjacentHTML("beforeend",
+            '<div class="te-lang"><span class="te-lang-name">' + esc(L) + "</span></div>");
+        }
+        if (!list.length) {
+          target.insertAdjacentHTML("beforeend", '<p class="te-empty">No ' + esc(L) + " exercises have been added yet.</p>");
+          return;
+        }
+        // free test: each language opens only when that language is activated
+        var langOk = T.langUnlocked(t, L);
+        if (!langOk) {
+          target.insertAdjacentHTML("beforeend", '<div class="te-locked">&#128274; Activate <b>' + esc(L) + '</b> to use these exercises. ' +
+            '<a href="activate.html">Go to Activation</a></div>');
+        }
+        var grid = document.createElement("div");
+        grid.className = "te-ex";
+        list.forEach(function (ex, i) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "exercise-btn";
+          b.innerHTML = EX_ICON + '<span class="xt"><b>Exercise ' + (i + 1) + "</b></span>";
+          if (i === 0 && langOk) b.classList.add("te-first");
+          if (!langOk) { b.disabled = true; b.classList.add("te-off"); b.querySelector(".xt b").insertAdjacentHTML("afterbegin", "&#128274; "); }
+          b.addEventListener("click", function () {
+            // last-moment check with the sheet: a blocked / expired code is caught before the test opens
+            T.revalidate(t, { force: true }).then(function () {
+              if (T.isUnlocked(t) && T.langUnlocked(t, L)) T.start(t, ex, i); else render();
+            });
+          });
+          var cell = document.createElement("div");
+          cell.className = "te-cell";
+          cell.appendChild(b);
+          if (langOk) {   // print the exercise sheet BEFORE the test (same sheet as Manage & Print)
+            var pa = document.createElement("a");
+            pa.className = "te-print";
+            pa.innerHTML = PRINT_ICON;
+            pa.title = "Print this exercise"; pa.setAttribute("aria-label", "Print exercise " + (i + 1));
+            pa.href = "printexercise.html?test=" + encodeURIComponent(t.id) + (multi ? "&lang=" + encodeURIComponent(L) : "") +
+              "&ex=" + (i + 1) + "&back=" + encodeURIComponent("testexercises.html?id=" + t.id);
+            cell.appendChild(pa);
+          }
+          grid.appendChild(cell);
+        });
+        target.appendChild(grid);
+      });
+    }
+    if (T.needsCode(t)) {
+      var inf = getActivationInfo(t.code);
+      if (inf.code) body.insertAdjacentHTML("beforeend", '<div class="te-until">Access until ' + esc(formatActivationDate(inf.expiresAt)) + "</div>");
+    }
+  }
+
+  render();
+  E.refresh().then(function () {
+    loading = false; render();
+    var t = E.testById(id);
+    return t ? T.revalidate(t) : false;
+  }).then(function (changed) { if (changed) render(); });
+})();
+</script>
+</div>
+</body>
+</html>

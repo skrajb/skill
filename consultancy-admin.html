@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smartech - Consultancy Manager</title>
+<style>
+:root{
+  --ink:#0B1E36;--ink2:#15304F;--acc:#2A5BD1;--acc-d:#1E45A8;--gold:#B8862E;--gold-l:#E7B75B;--gold-s:#F6ECD6;
+  --bg:#F4F6FA;--card:#fff;--tx:#16202E;--mut:#5C6B7F;--bd:#E1E6EF;--ok:#178A53;--bad:#C9432B;--bad-d:#A9371F;--warn:#B7791F;
+  --r:12px;--sh:0 1px 2px rgba(11,30,54,.05),0 4px 14px rgba(11,30,54,.06)
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+h1,h2,h3{margin:0;font-family:Georgia,"Palatino Linotype",serif;color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hide{display:none!important}
+.mut{color:var(--mut)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+header.top{background:linear-gradient(135deg,var(--ink),var(--ink2));color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
+header.top h1{color:#fff;font-size:1.15rem}
+header.top .acts{display:flex;gap:8px;align-items:center}
+header.top a,header.top button{color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:7px 13px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;cursor:pointer}
+header.top a:hover,header.top button:hover{background:rgba(255,255,255,.12)}
+
+main{max-width:1120px;margin:18px auto 60px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;margin-bottom:16px}
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin:12px 0 4px}
+label.f small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=password],input[type=url],input[type=number],input[type=email],input[type=date],input[type=time],input[type=search],select,textarea{
+  width:100%;padding:8px 10px;border:1.5px solid var(--bd);border-radius:8px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(42,91,209,.13)}
+textarea{resize:vertical}
+.btn{border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff;box-shadow:0 3px 0 var(--gold)}
+.btn:hover{background:var(--ink2)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--bd);box-shadow:none}
+.btn.ghost:hover{background:var(--bg);border-color:var(--gold)}
+.btn.danger{background:var(--bad);box-shadow:none}.btn.danger:hover{background:var(--bad-d)}
+.btn.sm{padding:5px 11px;font-size:12.5px;box-shadow:none}
+.btn.x{padding:4px 9px;font-size:16px;line-height:1;box-shadow:none;background:#fff;color:var(--bad);border:1.5px solid var(--bd)}
+.btn.x:hover{background:#fdecea;border-color:#f0bdb5}
+.err{color:var(--bad);font-size:13px;font-weight:600;margin-top:6px}
+.hint{font-size:12.5px;color:var(--mut);margin:4px 0 0}
+
+/* login */
+#login{max-width:460px;margin:40px auto}
+#login h2{font-size:1.2rem;margin-bottom:4px}
+
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--bd);margin-bottom:16px;overflow-x:auto}
+.tab{border:0;background:none;padding:11px 16px;font-weight:700;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.tab .dot{display:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:7px;vertical-align:middle}
+.tab.dirty .dot{display:inline-block}
+
+/* appointments */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:12px 16px}
+.stat b{display:block;font:700 1.6rem Georgia,serif;color:var(--ink);line-height:1.2}
+.stat span{color:var(--mut);font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input[type=search]{flex:1;min-width:180px;max-width:320px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--bd);background:#fff;border-radius:999px;padding:6px 13px;font-weight:600;font-size:13px;cursor:pointer}
+.pill:hover{border-color:var(--gold)}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f8fafd}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid}
+.chip.CONFIRMED{background:#e4f4ec;border-color:var(--ok);color:#0d6b3f}
+.chip.COMPLETED{background:#e8eefc;border-color:var(--acc);color:var(--acc-d)}
+.chip.CANCELLED{background:#fdecea;border-color:#f0bdb5;color:var(--bad-d)}
+.chip.NO_SHOW{background:var(--gold-s);border-color:var(--gold);color:#7a5518}
+.when b{display:block}.sub{font-size:12.5px;color:var(--mut)}
+.empty{padding:26px;text-align:center;color:var(--mut)}
+
+/* weekly */
+.wk-day{display:grid;grid-template-columns:200px 1fr;gap:6px 18px;padding:14px 0;border-top:1px solid var(--bd)}
+.wk-day:first-of-type{border-top:0}
+.sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw-ui{width:38px;height:22px;border-radius:999px;background:#c5cddb;position:relative;flex:none;transition:background .15s}
+.sw-ui::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw input:checked + .sw-ui{background:var(--ok)}
+.sw input:checked + .sw-ui::after{transform:translateX(16px)}
+.sw input:focus-visible + .sw-ui{outline:2px solid var(--acc);outline-offset:2px}
+.wk-sum{display:block;font-size:12.5px;color:var(--mut);margin:2px 0 0 48px}
+.rng{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rng input[type=time]{width:128px}
+.rng .cnt{font-size:12.5px;color:var(--mut);min-width:84px}
+.rng .cnt.zero{color:var(--bad);font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.closed-t{color:var(--mut);margin:4px 0}
+.copy{margin-top:10px;padding:12px 14px;background:var(--bg);border:1.5px dashed var(--bd);border-radius:10px}
+.copy .days{display:flex;gap:6px 14px;flex-wrap:wrap;margin:8px 0 10px}
+.copy label{display:flex;gap:6px;align-items:center;font-size:13.5px;cursor:pointer}
+
+/* specific dates */
+.dt{border:1.5px solid var(--bd);border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.dt-head{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.dt-head .d{width:170px}
+.dt-head .wd{font-weight:700;color:var(--ink);padding-bottom:8px;min-width:90px}
+.dt-head .sp{flex:1}
+.seg{display:flex;gap:16px;margin:12px 0 8px;flex-wrap:wrap}
+.seg label{display:flex;gap:7px;align-items:center;cursor:pointer;font-weight:600}
+.normal{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.dt .note{max-width:420px}
+details.past{margin-top:18px}
+details.past summary{cursor:pointer;font-weight:700;color:var(--mut);padding:6px 0}
+
+/* settings */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+.savebar{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.saved{color:var(--ok);font-weight:600;font-size:13px}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(11,30,54,.55)}
+.dlg{padding:20px 22px}
+.dlg h3{font-size:1.15rem}
+.dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:14px 0;padding:12px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.dl dt{color:var(--mut);font-size:13px}.dl dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-line}
+.dlg .links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.dlg .links a{font-size:13px;font-weight:700;color:var(--acc);text-decoration:none;border:1.5px solid var(--bd);border-radius:8px;padding:5px 11px}
+.dlg .links a:hover{border-color:var(--gold)}
+.dlg .foot{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.dlg .foot div{display:flex;gap:8px}
+
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:50;max-width:92vw}
+#toast.bad{background:var(--bad)}
+
+@media(max-width:760px){
+  .wk-day{grid-template-columns:1fr}.wk-sum{margin-left:48px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .dt-head .d{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Consultancy Manager</h1>
+  <div class="acts">
+    <a href="consultancy.html" target="_blank" rel="noopener">View booking page</a>
+    <button type="button" id="out" class="hide">Log out</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== login ===== -->
+  <section class="card" id="login">
+    <h2>Admin login</h2>
+    <p class="hint" style="margin-bottom:6px">Use the Web App URL of the consultancy script and the admin password you set in the sheet (Consultancy &gt; Set admin password).</p>
+    <label class="f" for="url">Web App URL</label>
+    <input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+    <label class="f" for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <p style="margin:14px 0 0"><button class="btn" id="go" type="button">Log in</button></p>
+    <div class="err" id="loginErr" role="alert"></div>
+  </section>
+
+  <!-- ===== app ===== -->
+  <div id="app" class="hide">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="t-appts" aria-controls="p-appts" aria-selected="true" data-tab="appts">Appointments</button>
+      <button class="tab" role="tab" id="t-weekly" aria-controls="p-weekly" aria-selected="false" data-tab="weekly">Weekly times<span class="dot" aria-label="unsaved changes"></span></button>
+      <button class="tab" role="tab" id="t-dates" aria-controls="p-dates" aria-selected="false" data-tab="dates">Specific dates<span class="dot" aria-label="unsaved changes"></span></button>
+      <button class="tab" role="tab" id="t-settings" aria-controls="p-settings" aria-selected="false" data-tab="settings">Settings<span class="dot" aria-label="unsaved changes"></span></button>
+    </div>
+
+    <!-- appointments -->
+    <section id="p-appts" role="tabpanel" aria-labelledby="t-appts">
+      <div class="stats" id="stats"></div>
+      <div class="bar">
+        <div class="pills" id="pills" role="group" aria-label="Show">
+          <button class="pill" type="button" data-f="upcoming" aria-pressed="true">Upcoming</button>
+          <button class="pill" type="button" data-f="today" aria-pressed="false">Today</button>
+          <button class="pill" type="button" data-f="past" aria-pressed="false">Past</button>
+          <button class="pill" type="button" data-f="cancelled" aria-pressed="false">Cancelled</button>
+          <button class="pill" type="button" data-f="all" aria-pressed="false">All</button>
+        </div>
+        <input type="search" id="q" placeholder="Search name, phone or reference" aria-label="Search appointments">
+        <button class="btn ghost sm" type="button" id="refresh">Refresh</button>
+      </div>
+      <div class="card wrap" style="padding:6px 8px"><table>
+        <thead><tr><th>When</th><th>Student</th><th>Needs help with</th><th>Session</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+
+    <!-- weekly -->
+    <section id="p-weekly" role="tabpanel" aria-labelledby="t-weekly" class="hide">
+      <div class="card">
+        <h2 style="font-size:1.1rem">Weekly times</h2>
+        <p class="hint" style="margin-bottom:8px">Switch a day on and add one or more time ranges, for example 10:00 to 13:00 and 16:00 to 19:00. Students book sessions inside these ranges. <span id="slotInfo"></span></p>
+        <div id="weekly"></div>
+        <div class="savebar"><button class="btn" type="button" id="saveWeekly">Save weekly times</button><button class="btn ghost" type="button" id="discardWeekly">Discard changes</button><span class="saved" id="savedWeekly" role="status"></span></div>
+        <div class="err" id="errWeekly" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- dates -->
+    <section id="p-dates" role="tabpanel" aria-labelledby="t-dates" class="hide">
+      <div class="card">
+        <h2 style="font-size:1.1rem">Specific dates</h2>
+        <p class="hint" style="margin-bottom:12px">A date listed here replaces the weekly times for that day. Close a holiday, or open a day with its own hours.</p>
+        <button class="btn ghost" type="button" id="addDate">+ Add a date</button>
+        <div id="dates" style="margin-top:14px"></div>
+        <div class="savebar"><button class="btn" type="button" id="saveDates">Save dates</button><button class="btn ghost" type="button" id="discardDates">Discard changes</button><span class="saved" id="savedDates" role="status"></span></div>
+        <div class="err" id="errDates" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- settings -->
+    <section id="p-settings" role="tabpanel" aria-labelledby="t-settings" class="hide">
+      <div class="card">
+        <h2 style="font-size:1.1rem">Settings</h2>
+        <label class="sw" style="margin-top:14px"><input type="checkbox" id="sOpen"><span class="sw-ui"></span><b>Accepting bookings</b></label>
+        <p class="hint" style="margin-left:48px">Switch off to pause the booking page. Existing appointments stay.</p>
+
+        <div class="grid3">
+          <div><label class="f" for="sSlot">Session length <small>(minutes)</small></label><input id="sSlot" type="number" min="5" max="240" step="5"></div>
+          <div><label class="f" for="sBuf">Gap between sessions <small>(minutes)</small></label><input id="sBuf" type="number" min="0" max="120" step="5"></div>
+          <div><label class="f" for="sCap">Students per time slot</label><input id="sCap" type="number" min="1" max="50"></div>
+        </div>
+        <div class="grid3">
+          <div><label class="f" for="sNotice">Minimum notice <small>(hours)</small></label><input id="sNotice" type="number" min="0" max="720"></div>
+          <div><label class="f" for="sAdv">Booking window <small>(days ahead)</small></label><input id="sAdv" type="number" min="1" max="180"></div>
+          <div><label class="f" for="sPhone">Upcoming bookings per phone</label><input id="sPhone" type="number" min="1" max="20"></div>
+        </div>
+
+        <label class="f" for="sTitle">Page title</label>
+        <input id="sTitle" type="text" maxlength="80">
+        <label class="f" for="sModes">Session types <small>(one per line, up to 6)</small></label>
+        <textarea id="sModes" rows="3"></textarea>
+        <div class="grid2">
+          <div><label class="f" for="sVenue">Venue <small>(shown for in-person sessions)</small></label><input id="sVenue" type="text" maxlength="200"></div>
+          <div><label class="f" for="sFee">Fee text <small>(optional, shown on the page)</small></label><input id="sFee" type="text" maxlength="100" placeholder="e.g. Free first session"></div>
+        </div>
+        <label class="f" for="sIntro">Message above the calendar <small>(optional)</small></label>
+        <textarea id="sIntro" rows="2" maxlength="600"></textarea>
+        <div class="grid2">
+          <div><label class="f" for="sMail">Email me for each new booking <small>(optional)</small></label><input id="sMail" type="email" maxlength="100"></div>
+          <div><label class="f" for="sTz">Time zone</label><input id="sTz" type="text" maxlength="60" placeholder="Asia/Kolkata"></div>
+        </div>
+        <div class="savebar"><button class="btn" type="button" id="saveSettings">Save settings</button><button class="btn ghost" type="button" id="discardSettings">Discard changes</button><span class="saved" id="savedSettings" role="status"></span></div>
+        <div class="err" id="errSettings" role="alert"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- appointment details -->
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dlg">
+  <h3 id="dlgT"></h3>
+  <p class="hint" id="dlgSub" style="margin:2px 0 0"></p>
+  <div class="links" id="dlgLinks" style="margin-top:12px"></div>
+  <dl class="dl" id="dlgDl"></dl>
+  <label class="f" for="dStatus">Status</label>
+  <select id="dStatus">
+    <option value="CONFIRMED">Confirmed</option><option value="COMPLETED">Completed</option>
+    <option value="NO_SHOW">Did not attend</option><option value="CANCELLED">Cancelled</option>
+  </select>
+  <label class="f" for="dNote">Your note <small>(only you see this)</small></label>
+  <textarea id="dNote" rows="3" maxlength="500"></textarea>
+  <div class="err" id="dErr" role="alert"></div>
+  <div class="foot">
+    <button class="btn danger sm" type="button" id="dDel">Delete</button>
+    <div><button class="btn ghost" type="button" id="dClose">Close</button><button class="btn" type="button" id="dSave">Save changes</button></div>
+  </div>
+</div></dialog>
+
+<div id="toast" class="hide" role="status"></div>
+
+<script src="consultancy-config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var ORDER = [1, 2, 3, 4, 5, 6, 0];                       // Monday first
+  var STATUS_LABEL = { CONFIRMED: "Confirmed", COMPLETED: "Completed", CANCELLED: "Cancelled", NO_SHOW: "Did not attend" };
+
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) { return ""; } }
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ""; if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return ""; } }
+
+  var URLX = ls("cs_admin_url") || String(window.CONSULTANCY_ENDPOINT || "");
+  var PW = ss("cs_admin_pw");
+  var D = null;                                            // last data from the server
+  var W = [[], [], [], [], [], [], []], spare = {};        // weekly model: W[day] = [{from,to}]
+  var E = [], uid = 0;                                     // specific dates model
+  var dirty = { weekly: false, dates: false, settings: false };
+  var view = { filter: "upcoming", q: "" };
+  var current = null;                                      // booking open in the dialog
+
+  /* ---------- time helpers ---------- */
+  function toMin(s) { var m = /^(\d{1,2}):(\d{2})/.exec(String(s || "")); return m ? (+m[1]) * 60 + (+m[2]) : -1; }
+  function hhmm(n) { n = Math.max(0, Math.min(1439, n)); return (n < 600 ? "0" : "") + Math.floor(n / 60) + ":" + (n % 60 < 10 ? "0" : "") + (n % 60); }
+  function t12(s) { var n = toMin(s), h = Math.floor(n / 60), m = n % 60; return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + " " + (h >= 12 ? "PM" : "AM"); }
+  function fmtDate(d) { var p = d.split("-"); return DAYS[new Date(+p[0], +p[1] - 1, +p[2]).getDay()].slice(0, 3) + ", " + (+p[2]) + " " + MON[+p[1] - 1] + " " + p[0]; }
+  function dayOf(d) { var p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
+  function validDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); if (!m) return false;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]); return d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3];
+  }
+
+  function toast(msg, bad) {
+    var t = $("#toast"); t.textContent = msg; t.className = bad ? "bad" : "";
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.className = "hide"; }, 3200);
+  }
+
+  /* ---------- server ---------- */
+  function api(action, data) {
+    var body = Object.assign({ action: "admin_" + action, admin: PW }, data || {});
+    return fetch(URLX, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+      .catch(function () { throw new Error("Can't reach the server. Check your internet connection and the Web App URL."); })
+      .then(function (r) { return r.json().catch(function () { throw new Error("The server did not answer correctly. Check that the Web App is deployed with access set to Anyone."); }); })
+      .then(function (j) {
+        if (!j.ok) { var e = new Error(j.error || "The server refused the request."); e.code = j.code; throw e; }
+        return j;
+      });
+  }
+
+  /* ---------- login ---------- */
+  function login() {
+    URLX = $("#url").value.trim(); PW = $("#pw").value;
+    $("#loginErr").textContent = "";
+    if (!/^https?:\/\//i.test(URLX)) { $("#loginErr").textContent = "Enter the Web App URL (it starts with https://)."; return; }
+    if (!PW) { $("#loginErr").textContent = "Enter the admin password."; return; }
+    ls("cs_admin_url", URLX);
+    $("#go").disabled = true; $("#go").textContent = "Logging in...";
+    load().then(function () { ss("cs_admin_pw", PW); }).catch(function (e) { $("#loginErr").textContent = e.message; })
+      .then(function () { $("#go").disabled = false; $("#go").textContent = "Log in"; });
+  }
+  function logout() { ss("cs_admin_pw", null); PW = ""; location.reload(); }
+
+  function load() {
+    return api("get").then(function (j) {
+      D = j;
+      $("#login").classList.add("hide"); $("#app").classList.remove("hide"); $("#out").classList.remove("hide");
+      buildWeekly(); buildDates(); fillSettings();
+      dirty = { weekly: false, dates: false, settings: false }; paintDirty();
+      renderAll();
+    });
+  }
+  function backToLogin(msg) {
+    ss("cs_admin_pw", null); PW = "";
+    $("#app").classList.add("hide"); $("#out").classList.add("hide"); $("#login").classList.remove("hide");
+    $("#loginErr").textContent = msg || "";
+  }
+  /* run a server call; a wrong/expired password sends you back to the login */
+  function run(fn, btn, label) {
+    if (btn) { btn.disabled = true; btn.dataset.l = btn.textContent; btn.textContent = label || "Saving..."; }
+    return fn().catch(function (e) {
+      if (/^(WRONG_PASSWORD|LOCKED|NO_PASSWORD)$/.test(e.code)) backToLogin(e.message); else toast(e.message, true);
+      throw e;
+    }).then(function (r) { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.l; } return r; },
+      function (e) { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.l; } throw e; });
+  }
+
+  /* ---------- tabs ---------- */
+  function showTab(name) {
+    ["appts", "weekly", "dates", "settings"].forEach(function (n) {
+      $("#p-" + n).classList.toggle("hide", n !== name);
+      $("#t-" + n).setAttribute("aria-selected", n === name ? "true" : "false");
+    });
+  }
+  function paintDirty() {
+    ["weekly", "dates", "settings"].forEach(function (n) { $("#t-" + n).classList.toggle("dirty", !!dirty[n]); });
+  }
+  function mark(n) { dirty[n] = true; paintDirty(); var s = $("#saved" + n[0].toUpperCase() + n.slice(1)); if (s) s.textContent = ""; }
+  function renderAll() { renderStats(); renderRows(); renderWeekly(); renderDates(); }
+
+  /* ============================================================
+     Appointments
+     ============================================================ */
+  function ended(b) { var n = D.now; return b.date < n.date || (b.date === n.date && toMin(b.to) <= n.min); }
+  function matches(b) {
+    var f = view.filter, live = b.status === "CONFIRMED";
+    if (f === "upcoming" && !(live && !ended(b))) return false;
+    if (f === "today" && !(b.date === D.now.date && b.status !== "CANCELLED")) return false;
+    if (f === "past" && !(ended(b) && b.status !== "CANCELLED")) return false;
+    if (f === "cancelled" && b.status !== "CANCELLED") return false;
+    var q = view.q.toLowerCase();
+    return !q || (b.name + " " + b.phone + " " + b.ref + " " + b.email).toLowerCase().indexOf(q) >= 0;
+  }
+  function renderStats() {
+    var bk = D.bookings, up = bk.filter(function (b) { return b.status === "CONFIRMED" && !ended(b); }).length;
+    var td = bk.filter(function (b) { return b.date === D.now.date && b.status !== "CANCELLED"; }).length;
+    var dn = bk.filter(function (b) { return b.status === "COMPLETED"; }).length;
+    var cx = bk.filter(function (b) { return b.status === "CANCELLED"; }).length;
+    $("#stats").innerHTML = [["Upcoming", up], ["Today", td], ["Completed", dn], ["Cancelled", cx]]
+      .map(function (s) { return "<div class='stat'><b>" + s[1] + "</b><span>" + s[0] + "</span></div>"; }).join("");
+  }
+  function renderRows() {
+    var list = D.bookings.filter(matches);
+    var asc = view.filter === "upcoming" || view.filter === "today";
+    list.sort(function (a, b) {
+      var x = (a.date + a.from).localeCompare(b.date + b.from); return asc ? x : -x;
+    });
+    $("#rows").innerHTML = list.map(function (b) {
+      return "<tr data-ref='" + esc(b.ref) + "' tabindex='0' aria-label='Open " + esc(b.name) + "'>" +
+        "<td class='when'><b>" + esc(fmtDate(b.date)) + "</b><span class='sub'>" + esc(t12(b.from)) + " to " + esc(t12(b.to)) + "</span></td>" +
+        "<td><b>" + esc(b.name) + "</b><span class='sub' style='display:block'>" + esc(b.phone) + "</span></td>" +
+        "<td>" + esc(b.goal || "-") + "<span class='sub' style='display:block'>" + esc([b.languages, b.speed].filter(Boolean).join(" | ")) + "</span></td>" +
+        "<td>" + esc(b.mode) + "</td>" +
+        "<td><span class='chip " + esc(b.status) + "'>" + esc(STATUS_LABEL[b.status] || b.status) + "</span></td></tr>";
+    }).join("") || "<tr><td colspan='5' class='empty'>" +
+      (D.bookings.length ? "No appointments match this filter." : "No appointments yet. They appear here as soon as someone books.") + "</td></tr>";
+  }
+
+  function openBooking(ref) {
+    var b = D.bookings.filter(function (x) { return x.ref === ref; })[0]; if (!b) return;
+    current = b;
+    var ph = b.phone, wa = "https://wa.me/" + (ph.length === 10 ? "91" + ph : ph);
+    $("#dlgT").textContent = b.name;
+    $("#dlgSub").textContent = b.ref + " | booked " + b.created;
+    $("#dlgLinks").innerHTML = "<a href='tel:" + esc(ph.length === 10 ? "+91" + ph : "+" + ph) + "'>Call " + esc(ph) + "</a>" +
+      "<a href='" + esc(wa) + "' target='_blank' rel='noopener'>WhatsApp</a>" + (b.email ? "<a href='mailto:" + esc(b.email) + "'>Email</a>" : "");
+    var rows = [["When", fmtDate(b.date) + ", " + t12(b.from) + " to " + t12(b.to)], ["Session", b.mode], ["Needs help with", b.goal],
+      ["Languages", b.languages], ["Typing speed", b.speed], ["Email", b.email], ["Notes", b.notes]].filter(function (r) { return r[1]; });
+    $("#dlgDl").innerHTML = rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
+    $("#dStatus").value = b.status; $("#dNote").value = b.adminNote || ""; $("#dErr").textContent = "";
+    $("#dlg").showModal();
+  }
+  function saveBooking() {
+    var status = $("#dStatus").value, note = $("#dNote").value;
+    if (status === "CANCELLED" && current.status !== "CANCELLED" &&
+        !confirm("Cancel this appointment? The time opens up again, and the student is emailed if they gave an email address.")) return;
+    $("#dErr").textContent = "";
+    run(function () { return api("updateBooking", { ref: current.ref, status: status, adminNote: note }); }, $("#dSave"), "Saving...")
+      .then(function (r) {
+        D.bookings = D.bookings.map(function (b) { return b.ref === r.booking.ref ? r.booking : b; });
+        $("#dlg").close(); renderStats(); renderRows(); toast("Appointment updated");
+      }, function (e) { $("#dErr").textContent = e.message; });
+  }
+  function deleteBooking() {
+    if (!confirm("Delete this appointment record for good? To free the time without deleting, set the status to Cancelled instead.")) return;
+    run(function () { return api("deleteBooking", { ref: current.ref }); }, $("#dDel"), "Deleting...")
+      .then(function () {
+        D.bookings = D.bookings.filter(function (b) { return b.ref !== current.ref; });
+        $("#dlg").close(); renderStats(); renderRows(); toast("Appointment deleted");
+      }, function (e) { $("#dErr").textContent = e.message; });
+  }
+  function refresh() {
+    run(function () { return api("get"); }, $("#refresh"), "Refreshing...").then(function (j) {
+      D.bookings = j.bookings; D.now = j.now; renderStats(); renderRows(); toast("Up to date");
+    }, function () {});
+  }
+
+  /* ============================================================
+     Time-range helpers shared by Weekly times and Specific dates
+     ============================================================ */
+  function slotLen() { return D ? D.settings.slotMinutes : 30; }
+  function sessionsIn(r) {
+    var len = toMin(r.to) - toMin(r.from), s = D.settings;
+    if (toMin(r.from) < 0 || toMin(r.to) < 0 || len < s.slotMinutes) return 0;
+    return Math.floor((len - s.slotMinutes) / (s.slotMinutes + s.bufferMinutes)) + 1;
+  }
+  function checkRanges(rs, label) {
+    var i, a, b;
+    for (i = 0; i < rs.length; i++) {
+      a = toMin(rs[i].from); b = toMin(rs[i].to);
+      if (a < 0 || b < 0) return label + ": enter both times.";
+      if (b <= a) return label + ": " + t12(rs[i].from) + " to " + t12(rs[i].to) + " is not valid. The end must be after the start.";
+    }
+    var s = rs.slice().sort(function (x, y) { return toMin(x.from) - toMin(y.from); });
+    for (i = 1; i < s.length; i++) if (toMin(s[i].from) < toMin(s[i - 1].to)) return label + ": " + t12(s[i - 1].from) + " to " + t12(s[i - 1].to) + " overlaps " + t12(s[i].from) + " to " + t12(s[i].to) + ".";
+    return "";
+  }
+  function nextRange(rs) {
+    if (!rs.length) return { from: "10:00", to: "13:00" };
+    var last = rs.map(function (r) { return toMin(r.to); }).reduce(function (a, b) { return Math.max(a, b); }, 0);
+    var from = Math.min(last + 60, 21 * 60), to = Math.min(from + 180, 23 * 60 + 59);
+    return { from: hhmm(from), to: hhmm(to) };
+  }
+  function rangeRow(key, i, r, label) {
+    var n = sessionsIn(r);
+    return "<div class='rng'>" +
+      "<input type='time' step='300' value='" + esc(r.from) + "' data-k='" + key + "' data-i='" + i + "' data-f='from' aria-label='" + esc(label) + " range " + (i + 1) + " start'>" +
+      "<span class='mut'>to</span>" +
+      "<input type='time' step='300' value='" + esc(r.to) + "' data-k='" + key + "' data-i='" + i + "' data-f='to' aria-label='" + esc(label) + " range " + (i + 1) + " end'>" +
+      "<span class='cnt" + (n ? "" : " zero") + "' data-cnt='" + key + "-" + i + "'>" + sessionText(n) + "</span>" +
+      "<button type='button' class='btn x' data-act='rm' data-k='" + key + "' data-i='" + i + "' aria-label='Remove " + esc(label) + " range " + (i + 1) + "'>&times;</button></div>";
+  }
+  function sessionText(n) { return n === 1 ? "1 session" : n + " sessions"; }
+
+  /* ============================================================
+     Weekly times
+     ============================================================ */
+  function buildWeekly() {
+    W = [[], [], [], [], [], [], []]; spare = {};
+    D.weekly.forEach(function (w) { W[w.day].push({ from: w.from, to: w.to }); });
+    W.forEach(function (rs) { rs.sort(function (a, b) { return toMin(a.from) - toMin(b.from); }); });
+  }
+  function daySummary(d) {
+    var rs = W[d];
+    if (!rs.length) return "Closed";
+    var n = rs.reduce(function (t, r) { return t + sessionsIn(r); }, 0);
+    return rs.map(function (r) { return t12(r.from) + " to " + t12(r.to); }).join(", ") + " (" + sessionText(n) + ")";
+  }
+  function renderWeekly() {
+    var s = D.settings;
+    $("#slotInfo").textContent = "Sessions are " + s.slotMinutes + " minutes" + (s.bufferMinutes ? " with a " + s.bufferMinutes + "-minute gap" : "") + ". Change this in Settings.";
+    $("#weekly").innerHTML = ORDER.map(function (d) {
+      var rs = W[d], open = rs.length > 0;
+      return "<div class='wk-day' data-day='" + d + "'><div>" +
+        "<label class='sw'><input type='checkbox' data-act='toggle' data-k='" + d + "'" + (open ? " checked" : "") + "><span class='sw-ui'></span><b>" + DAYS[d] + "</b></label>" +
+        "<span class='wk-sum' data-sum='" + d + "'>" + esc(daySummary(d)) + "</span></div><div>" +
+        (open ? rs.map(function (r, i) { return rangeRow(d, i, r, DAYS[d]); }).join("") +
+          "<div class='tools'><button type='button' class='btn ghost sm' data-act='add' data-k='" + d + "'>+ Add time range</button>" +
+          "<button type='button' class='btn ghost sm' data-act='copy' data-k='" + d + "'>Copy to other days</button></div>"
+          : "<p class='closed-t'>Closed. Students cannot book this day.</p>") +
+        "<div class='err' data-err='" + d + "' role='alert'></div><div data-copybox='" + d + "'></div></div></div>";
+    }).join("");
+  }
+  function weeklyError(d) { return checkRanges(W[d], DAYS[d]); }
+  function paintDay(d) {
+    var e = $("[data-err='" + d + "']"), sm = $("[data-sum='" + d + "']");
+    if (e) e.textContent = weeklyError(d);
+    if (sm) sm.textContent = daySummary(d);
+  }
+  function openCopy(d) {
+    var box = $("[data-copybox='" + d + "']");
+    if (box.innerHTML) { box.innerHTML = ""; return; }
+    box.innerHTML = "<div class='copy'><b>Copy " + DAYS[d] + "'s times to:</b><div class='days'>" +
+      ORDER.filter(function (x) { return x !== d; }).map(function (x) { return "<label><input type='checkbox' value='" + x + "'> " + DAYS[x] + "</label>"; }).join("") +
+      "</div><button type='button' class='btn sm' data-act='docopy' data-k='" + d + "'>Copy</button> <button type='button' class='btn ghost sm' data-act='nocopy' data-k='" + d + "'>Cancel</button>" +
+      "<p class='hint'>This replaces the times on the days you tick.</p></div>";
+  }
+  function weeklyClick(e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    var a = b.dataset.act, d = +b.dataset.k, i = +b.dataset.i;
+    if (a === "toggle") {
+      if (b.checked) W[d] = spare[d] && spare[d].length ? spare[d] : [nextRange([])]; else { spare[d] = W[d]; W[d] = []; }
+      mark("weekly"); renderWeekly(); return;
+    }
+    if (a === "add") { W[d].push(nextRange(W[d])); mark("weekly"); renderWeekly(); return; }
+    if (a === "rm") { W[d].splice(i, 1); if (!W[d].length) spare[d] = []; mark("weekly"); renderWeekly(); return; }
+    if (a === "copy") { openCopy(d); return; }
+    if (a === "nocopy") { $("[data-copybox='" + d + "']").innerHTML = ""; return; }
+    if (a === "docopy") {
+      var ticks = [].slice.call($("[data-copybox='" + d + "']").querySelectorAll("input:checked")).map(function (x) { return +x.value; });
+      if (!ticks.length) { toast("Tick at least one day to copy to", true); return; }
+      ticks.forEach(function (t) { W[t] = W[d].map(function (r) { return { from: r.from, to: r.to }; }); });
+      mark("weekly"); renderWeekly(); toast("Copied to " + ticks.map(function (t) { return DAYS[t]; }).join(", "));
+    }
+  }
+  function weeklyInput(e) {
+    var t = e.target; if (t.dataset.f === undefined || t.dataset.k === undefined || t.closest("#dates")) return;
+    var d = +t.dataset.k, i = +t.dataset.i;
+    W[d][i][t.dataset.f] = t.value; mark("weekly"); paintDay(d);
+    var c = $("[data-cnt='" + d + "-" + i + "']"), n = sessionsIn(W[d][i]);
+    if (c) { c.textContent = sessionText(n); c.classList.toggle("zero", !n); }
+  }
+  function saveWeekly() {
+    $("#errWeekly").textContent = "";
+    for (var d = 0; d < 7; d++) { var er = weeklyError(d); if (er) { $("#errWeekly").textContent = er; paintDay(d); return; } }
+    var list = [];
+    ORDER.forEach(function (x) { W[x].forEach(function (r) { list.push({ day: x, from: r.from, to: r.to }); }); });
+    run(function () { return api("saveWeekly", { weekly: list }); }, $("#saveWeekly")).then(function () {
+      D.weekly = list; dirty.weekly = false; paintDirty(); $("#savedWeekly").textContent = "Saved. Students see these times now.";
+      toast("Weekly times saved"); renderDates();
+    }, function (e) { $("#errWeekly").textContent = e.message; });
+  }
+
+  /* ============================================================
+     Specific dates
+     ============================================================ */
+  function buildDates() {
+    var by = {}; E = [];
+    D.dates.forEach(function (x) {
+      var o = by[x.date];
+      if (!o) { o = by[x.date] = { id: ++uid, date: x.date, closed: false, ranges: [], note: x.note || "" }; E.push(o); }
+      if (x.closed) o.closed = true; else o.ranges.push({ from: x.from, to: x.to });
+      if (x.note) o.note = x.note;
+    });
+    sortDates();
+  }
+  function sortDates() { E.sort(function (a, b) { return (a.date || "9999").localeCompare(b.date || "9999"); }); }
+  function normally(date) {
+    if (!validDate(date)) return "";
+    var rs = W[dayOf(date)];
+    return rs.length ? "Normally open " + rs.map(function (r) { return t12(r.from) + " to " + t12(r.to); }).join(", ") + "." : "Normally closed on " + DAYS[dayOf(date)] + "s.";
+  }
+  function dateCard(e) {
+    var label = e.date && validDate(e.date) ? fmtDate(e.date) : "this date";
+    return "<div class='dt' data-id='" + e.id + "'>" +
+      "<div class='dt-head'><div class='d'><label class='f' for='dd" + e.id + "' style='margin-top:0'>Date</label><input id='dd" + e.id + "' type='date' value='" + esc(e.date) + "' data-id='" + e.id + "' data-f='date'></div>" +
+      "<span class='wd' data-wd='" + e.id + "'>" + (validDate(e.date) ? DAYS[dayOf(e.date)] : "") + "</span><span class='sp'></span>" +
+      "<button type='button' class='btn ghost sm' data-act='rmdate' data-id='" + e.id + "'>Remove date</button></div>" +
+      "<div class='seg' role='radiogroup' aria-label='Hours for " + esc(label) + "'>" +
+      "<label><input type='radio' name='m" + e.id + "' value='closed' data-id='" + e.id + "' data-f='mode'" + (e.closed ? " checked" : "") + "> Closed all day</label>" +
+      "<label><input type='radio' name='m" + e.id + "' value='open' data-id='" + e.id + "' data-f='mode'" + (!e.closed ? " checked" : "") + "> Open with special hours</label></div>" +
+      "<p class='normal' data-normal='" + e.id + "'>" + esc(normally(e.date)) + "</p>" +
+      (e.closed ? "" : e.ranges.map(function (r, i) { return rangeRow("e" + e.id, i, r, label); }).join("") +
+        "<div class='tools'><button type='button' class='btn ghost sm' data-act='adddr' data-id='" + e.id + "'>+ Add time range</button></div>") +
+      "<label class='f' for='dn" + e.id + "'>Note <small>(optional, for you)</small></label><input class='note' id='dn" + e.id + "' type='text' maxlength='120' value='" + esc(e.note) + "' data-id='" + e.id + "' data-f='note' placeholder='e.g. Holiday'>" +
+      "<div class='err' data-derr='" + e.id + "' role='alert'></div></div>";
+  }
+  function renderDates() {
+    var today = D.now.date;
+    var up = E.filter(function (e) { return !e.date || e.date >= today; }), past = E.filter(function (e) { return e.date && e.date < today; });
+    $("#dates").innerHTML = (up.length ? up.map(dateCard).join("") : "<p class='mut'>No special dates yet. Add one for a holiday or a day with different hours.</p>") +
+      (past.length ? "<details class='past'><summary>Past dates (" + past.length + ")</summary>" + past.map(dateCard).join("") +
+        "<button type='button' class='btn ghost sm' data-act='rmpast'>Remove all past dates</button></details>" : "");
+  }
+  function entry(id) { return E.filter(function (x) { return x.id === +id; })[0]; }
+  function datesClick(e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    var a = b.dataset.act, x = entry(b.dataset.id), i = +b.dataset.i;
+    if (a === "rmdate") { E = E.filter(function (y) { return y !== x; }); mark("dates"); renderDates(); }
+    else if (a === "adddr") { x.ranges.push(nextRange(x.ranges)); mark("dates"); renderDates(); }
+    else if (a === "rm" && /^e/.test(b.dataset.k)) { var en = entry(b.dataset.k.slice(1)); en.ranges.splice(i, 1); mark("dates"); renderDates(); }
+    else if (a === "rmpast") { E = E.filter(function (y) { return !(y.date && y.date < D.now.date); }); mark("dates"); renderDates(); }
+  }
+  function datesInput(e) {
+    var t = e.target, x;
+    if (t.dataset.f === undefined) return;
+    if (/^e\d+$/.test(t.dataset.k || "")) {                                   // a time input
+      x = entry(t.dataset.k.slice(1)); var i = +t.dataset.i;
+      x.ranges[i][t.dataset.f] = t.value; mark("dates");
+      var c = $("[data-cnt='" + t.dataset.k + "-" + i + "']"), n = sessionsIn(x.ranges[i]);
+      if (c) { c.textContent = sessionText(n); c.classList.toggle("zero", !n); }
+      return;
+    }
+    x = entry(t.dataset.id); if (!x) return;
+    if (t.dataset.f === "date") {
+      x.date = t.value; mark("dates");
+      var wd = $("[data-wd='" + x.id + "']"), nm = $("[data-normal='" + x.id + "']");
+      if (wd) wd.textContent = validDate(x.date) ? DAYS[dayOf(x.date)] : "";
+      if (nm) nm.textContent = normally(x.date);
+    } else if (t.dataset.f === "note") { x.note = t.value; mark("dates"); }
+    else if (t.dataset.f === "mode" && e.type === "change") {
+      x.closed = t.value === "closed"; if (!x.closed && !x.ranges.length) x.ranges.push(nextRange([]));
+      mark("dates"); renderDates();
+    }
+  }
+  function saveDates() {
+    $("#errDates").textContent = "";
+    var seen = {}, list = [], i, x;
+    for (i = 0; i < E.length; i++) {
+      x = E[i];
+      if (!validDate(x.date)) return void ($("#errDates").textContent = "Pick a date for every entry, or remove the empty one.");
+      if (seen[x.date]) return void ($("#errDates").textContent = fmtDate(x.date) + " is listed twice. Keep one entry per date.");
+      seen[x.date] = 1;
+      if (x.closed) { list.push({ date: x.date, closed: true, note: x.note }); continue; }
+      if (!x.ranges.length) return void ($("#errDates").textContent = fmtDate(x.date) + ": add a time range, or choose Closed all day.");
+      var er = checkRanges(x.ranges, fmtDate(x.date)); if (er) return void ($("#errDates").textContent = er);
+      x.ranges.forEach(function (r) { list.push({ date: x.date, closed: false, from: r.from, to: r.to, note: x.note }); });
+    }
+    run(function () { return api("saveDates", { dates: list }); }, $("#saveDates")).then(function () {
+      sortDates(); dirty.dates = false; paintDirty(); renderDates();
+      D.dates = list.map(function (l) { return { date: l.date, closed: !!l.closed, from: l.from || "", to: l.to || "", note: l.note || "" }; });
+      $("#savedDates").textContent = "Saved. Students see these changes now."; toast("Specific dates saved");
+    }, function (e) { $("#errDates").textContent = e.message; });
+  }
+
+  /* ============================================================
+     Settings
+     ============================================================ */
+  function fillSettings() {
+    var s = D.settings;
+    $("#sOpen").checked = !!s.bookingOpen; $("#sSlot").value = s.slotMinutes; $("#sBuf").value = s.bufferMinutes; $("#sCap").value = s.capacity;
+    $("#sNotice").value = s.minNoticeHours; $("#sAdv").value = s.maxAdvanceDays; $("#sPhone").value = s.maxActivePerPhone;
+    $("#sTitle").value = s.title; $("#sModes").value = s.modes.join("\n"); $("#sVenue").value = s.venue; $("#sFee").value = s.fee;
+    $("#sIntro").value = s.intro; $("#sMail").value = s.notifyEmail; $("#sTz").value = s.timezone;
+  }
+  function saveSettings() {
+    $("#errSettings").textContent = "";
+    var s = {
+      bookingOpen: $("#sOpen").checked, slotMinutes: +$("#sSlot").value, bufferMinutes: +$("#sBuf").value, capacity: +$("#sCap").value,
+      minNoticeHours: +$("#sNotice").value, maxAdvanceDays: +$("#sAdv").value, maxActivePerPhone: +$("#sPhone").value,
+      title: $("#sTitle").value, modes: $("#sModes").value.split("\n").map(function (m) { return m.trim(); }).filter(Boolean),
+      venue: $("#sVenue").value, fee: $("#sFee").value, intro: $("#sIntro").value, notifyEmail: $("#sMail").value, timezone: $("#sTz").value
+    };
+    run(function () { return api("saveSettings", { settings: s }); }, $("#saveSettings")).then(function () {
+      s.title = s.title.trim() || "Typing Skill Consultancy"; D.settings = Object.assign({}, D.settings, s);
+      dirty.settings = false; paintDirty(); $("#savedSettings").textContent = "Saved."; toast("Settings saved"); renderWeekly(); renderDates();
+    }, function (e) { $("#errSettings").textContent = e.message; });
+  }
+  function discard(tab) {
+    if (tab === "weekly") { buildWeekly(); renderWeekly(); $("#errWeekly").textContent = ""; }
+    if (tab === "dates") { buildDates(); renderDates(); $("#errDates").textContent = ""; }
+    if (tab === "settings") { fillSettings(); $("#errSettings").textContent = ""; }
+    dirty[tab] = false; paintDirty(); toast("Changes discarded");
+  }
+
+  /* ---------- wire up ---------- */
+  $("#go").addEventListener("click", login);
+  $("#pw").addEventListener("keydown", function (e) { if (e.key === "Enter") login(); });
+  $("#url").addEventListener("keydown", function (e) { if (e.key === "Enter") login(); });
+  $("#out").addEventListener("click", logout);
+  document.querySelector(".tabs").addEventListener("click", function (e) { var t = e.target.closest("[data-tab]"); if (t) showTab(t.dataset.tab); });
+
+  $("#pills").addEventListener("click", function (e) {
+    var p = e.target.closest("[data-f]"); if (!p) return;
+    view.filter = p.dataset.f;
+    [].forEach.call($("#pills").children, function (x) { x.setAttribute("aria-pressed", x === p ? "true" : "false"); });
+    renderRows();
+  });
+  $("#q").addEventListener("input", function () { view.q = this.value; renderRows(); });
+  $("#refresh").addEventListener("click", refresh);
+  $("#rows").addEventListener("click", function (e) { var r = e.target.closest("[data-ref]"); if (r) openBooking(r.dataset.ref); });
+  $("#rows").addEventListener("keydown", function (e) { if (e.key === "Enter") { var r = e.target.closest("[data-ref]"); if (r) openBooking(r.dataset.ref); } });
+  $("#dClose").addEventListener("click", function () { $("#dlg").close(); });
+  $("#dSave").addEventListener("click", saveBooking);
+  $("#dDel").addEventListener("click", deleteBooking);
+
+  $("#weekly").addEventListener("click", weeklyClick);
+  $("#weekly").addEventListener("change", function (e) { if (e.target.dataset.act === "toggle") weeklyClick(e); });
+  $("#weekly").addEventListener("input", weeklyInput);
+  $("#saveWeekly").addEventListener("click", saveWeekly);
+  $("#discardWeekly").addEventListener("click", function () { discard("weekly"); });
+
+  $("#addDate").addEventListener("click", function () {
+    E.unshift({ id: ++uid, date: "", closed: true, ranges: [], note: "" });
+    mark("dates"); renderDates(); var f = $("#dates .dt input[type=date]"); if (f) f.focus();
+  });
+  $("#dates").addEventListener("click", datesClick);
+  $("#dates").addEventListener("input", datesInput);
+  $("#dates").addEventListener("change", datesInput);
+  $("#saveDates").addEventListener("click", saveDates);
+  $("#discardDates").addEventListener("click", function () { discard("dates"); });
+
+  $("#p-settings").addEventListener("input", function () { mark("settings"); });
+  $("#saveSettings").addEventListener("click", saveSettings);
+  $("#discardSettings").addEventListener("click", function () { discard("settings"); });
+
+  window.addEventListener("beforeunload", function (e) { if (dirty.weekly || dirty.dates || dirty.settings) { e.preventDefault(); e.returnValue = ""; } });
+
+  $("#url").value = URLX;
+  if (PW && /^https?:\/\//i.test(URLX)) load().catch(function (e) { backToLogin(e.message); });
+})();
+</script>
+</body>
+</html>

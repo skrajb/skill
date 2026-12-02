@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="protect.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Smartech Typing Tutor</title>
+
+  <script src="themes.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="shell.css" />
+  <link rel="stylesheet" href="home.css" />
+
+  <script src="activation.js"></script>
+  <script src="sheet-sync.js"></script>
+  <script src="db.js"></script>
+  <script src="exercises.js"></script>
+  <script src="tests.js"></script>
+  <script src="content-sync.js"></script>
+  <script src="profile.js"></script>
+  <script src="pricing.js"></script>
+  <script src="pagehead.js"></script>
+</head>
+
+<body class="pt-home">
+<div class="main pt-main">
+
+  <!-- ================== TOP BAR ================== -->
+  <header class="pt-top">
+    <svg class="pt-top-wave" viewBox="0 0 1440 92" preserveAspectRatio="none" aria-hidden="true">
+      <path class="w1" d="M0 58C240 14 430 104 720 60S1190 8 1440 54V92H0Z"/>
+      <path class="w2" d="M0 78C310 40 520 98 830 72S1250 42 1440 76V92H0Z"/>
+    </svg>
+
+    <a class="pt-brand" href="index.html" aria-label="Smartech Typing Tutor home">
+      <span class="pt-logo"><img src="logo.png" alt=""></span>
+      <span class="pt-brand-text"><b>Smartech</b><b>Typing Tutor</b></span>
+    </a>
+    <span class="pt-sep" aria-hidden="true"></span>
+    <div class="pt-tag"><span data-ico="target" aria-hidden="true"></span><span>Exam Focused Typing Practice &amp; Test Series</span></div>
+
+    <nav class="pt-actions" aria-label="Quick actions">
+      <button type="button" class="pt-act pt-buy" id="ptBuyBtn"><span data-ico="cart" aria-hidden="true"></span><span>Buy / Renew</span></button>
+      <a class="pt-act" href="progress.html"><span data-ico="bars" aria-hidden="true"></span><span>My Progress</span></a>
+      <button type="button" class="pt-act" id="ptSettingsBtn"><span data-ico="gear" aria-hidden="true"></span><span>Settings</span></button>
+      <button type="button" class="pt-act" id="ptExitBtn"><span data-ico="close" aria-hidden="true"></span><span>Exit</span></button>
+    </nav>
+  </header>
+
+  <!-- ================== CHOOSE YOUR COURSE ================== -->
+  <section class="pt-stage">
+    <div class="pt-hello" id="ptHello"></div>
+    <h1 class="pt-title">Choose Your <span class="pt-u">Typing<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C48 3 120 2 197 8" fill="none" stroke="var(--gold)" stroke-width="4.5" stroke-linecap="round"/></svg></span> Course</h1>
+
+    <div class="pt-cards" id="ptCards" aria-live="polite">
+      <div class="pt-card sk c-blue"><i style="width:86px;height:86px;border-radius:50%"></i><i style="width:70%;height:30px;margin-top:18px"></i><i style="width:40%;height:24px;margin-top:12px"></i><i style="width:100%;height:84px;margin-top:auto"></i></div>
+      <div class="pt-card sk c-amber"><i style="width:86px;height:86px;border-radius:50%"></i><i style="width:70%;height:30px;margin-top:18px"></i><i style="width:40%;height:24px;margin-top:12px"></i><i style="width:100%;height:84px;margin-top:auto"></i></div>
+      <div class="pt-card sk c-green"><i style="width:86px;height:86px;border-radius:50%"></i><i style="width:70%;height:30px;margin-top:18px"></i><i style="width:40%;height:24px;margin-top:12px"></i><i style="width:100%;height:84px;margin-top:auto"></i></div>
+    </div>
+
+    <!-- courses beyond the first four live here -->
+    <div class="pt-morewrap" id="ptMoreWrap" hidden>
+      <button type="button" class="pt-morebtn" id="ptMoreBtn" aria-expanded="false" aria-controls="ptMoreCards">
+        <span id="ptMoreLbl">More Typing Courses</span><i aria-hidden="true">&#9662;</i>
+      </button>
+      <div class="pt-cards many pt-morecards" id="ptMoreCards" hidden></div>
+    </div>
+
+    <!-- inspiring typing thought: big, changes by itself every 8 seconds -->
+    <div class="pt-thought" id="ptThought" aria-label="Typing thought">
+      <button type="button" class="pt-th-btn" id="ptQPrev" aria-label="Previous thought">&lsaquo;</button>
+      <div class="pt-q-stack" id="ptQStack"></div>
+      <button type="button" class="pt-th-btn" id="ptQNext" aria-label="Next thought">&rsaquo;</button>
+      <span class="pt-th-bar" aria-hidden="true"><i id="ptQBar"></i></span>
+    </div>
+  </section>
+
+  <!-- ================== PROGRESS + LEADERBOARD ================== -->
+  <div class="pt-below">
+    <div class="pt-panels">
+      <div class="pt-panel">
+        <h2>Today's Top 10</h2>
+        <div id="leaderboardStatus">Loading...</div>
+        <table id="leaderboardTable" style="display:none;" width="100%">
+          <thead>
+            <tr><th>Rank</th><th>Name</th><th>Language</th><th>Speed</th><th>Accuracy</th></tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <nav class="pt-links" aria-label="More">
+      <a href="demo.html">5-Minute Demo Test</a>
+      <a href="consultancy.html">Typing Skill Consultancy</a>
+      <a href="guide.html">User Guide</a>
+      <a href="activate.html">Activation</a>
+      <a href="manage.html">Manage &amp; Print</a>
+      <a href="contact.html">Contact</a>
+      <a href="disclaimer.html">Disclaimer &amp; Privacy Policy</a>
+    </nav>
+
+    <!-- ================== ADMIN: MANAGE EXERCISES (hidden by default; type "manage") ================== -->
+    <div class="card" id="typing-importance" style="display:none;">
+      <h2>Manage Exercises</h2>
+      <p style="color:var(--muted);font-size:14px;">
+        Exercises download automatically from the GitHub file below and are shared by the Chunk and Long Paragraph pages.
+        In that file, <code>### English</code> shows an exercise in both lists, <code>### English Chunk</code> in the Chunk list only,
+        and <code>### English Paragraph</code> in the Long Paragraph list only (same for Punjabi and Hindi).
+      </p>
+
+      <div>
+        <input type="file" id="exerciseFile">
+        <button onclick="loadExercisesFromFile()">Add Exercises From File</button>
+      </div>
+
+      <div>
+        <input type="text" id="exerciseFileUrl" placeholder="Paste exercises file URL">
+        <button onclick="loadExercisesFromUrl()">Import Exercises from URL</button>
+      </div>
+      <p id="exerciseSourceInfo" style="font-size:13px;color:var(--muted);"></p>
+
+      <h3 style="margin-top:15px;">Lessons, speed-test words &amp; study material (GitHub)</h3>
+      <p style="color:var(--muted);font-size:14px;">
+        <code>lessons.txt</code>, <code>speedwords.txt</code>, <code>materials.txt</code> and <code>pricing.txt</code> are downloaded from one GitHub folder.
+        Leave the box empty to use the same folder as the exercises file.
+      </p>
+      <div>
+        <input type="text" id="contentBaseUrl" placeholder="GitHub folder URL (empty = same folder as the exercises file)">
+        <button onclick="saveContentBase()">Save folder</button>
+        <button onclick="resetContentBase()">Use default</button>
+      </div>
+      <ul id="contentSourceInfo" style="font-size:13px;color:var(--muted);padding-left:18px;"></ul>
+      <button onclick="updateContentNow(this)">Update everything now</button>
+
+      <h3 style="margin-top:15px;">Add a special exercise on this computer</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <select id="exerciseLang">
+          <option>English</option>
+          <option>Punjabi</option>
+          <option>Hindi</option>
+        </select>
+        <select id="exerciseMode">
+          <option value="both">Chunk and Long Paragraph</option>
+          <option value="chunk">Chunk only</option>
+          <option value="paragraph">Long Paragraph only</option>
+        </select>
+      </div>
+      <input type="text" id="exerciseTitle" placeholder="Exercise title">
+      <textarea id="exerciseText" rows="5" placeholder="Exercise text"></textarea>
+      <button onclick="addExercise()">Add Exercise</button>
+
+      <div id="exerciseListCustom"></div>
+      <br>
+      <button class="delete-btn" onclick="deleteAllExercises()" id="deleteAllButton">Delete My Added Exercises</button>
+
+      <h3 style="margin-top:22px;">Typing Skill Consultancy bookings</h3>
+      <p style="color:var(--muted);font-size:14px;">
+        Set the days and times students can book, see appointments and mark them completed or cancelled.
+        You need the admin password you set in the consultancy Google Sheet.
+      </p>
+      <a class="pt-btn" href="consultancy-admin.html">Open Consultancy Manager</a>
+    </div>
+
+    <p class="pt-copy">&copy; 2026 Smartech Education Computer Institute &mdash; All Rights Reserved.</p>
+  </div>
+
+  <!-- ================== MODAL: SETTINGS ================== -->
+  <div class="pt-modal" id="ptSettingsModal" role="dialog" aria-modal="true" aria-labelledby="ptSettingsTitle">
+    <div class="pt-modal-card">
+      <button type="button" class="pt-x" data-close aria-label="Close">&times;</button>
+      <h2 id="ptSettingsTitle">Settings</h2>
+      <p>Your name, the look of the app, and the latest lessons and exercises.</p>
+
+      <div class="pt-set">
+        <h3>Candidate</h3>
+        <div class="pt-row"><strong id="ptSetName">&mdash;</strong><button type="button" class="pt-btn ghost" id="ptSetNameBtn">Change name</button></div>
+      </div>
+      <div class="pt-set">
+        <h3>Theme</h3>
+        <div class="pt-themes" id="ptThemes"></div>
+      </div>
+      <div class="pt-set">
+        <h3>Content updates</h3>
+        <ul class="pt-sync" id="ptSyncList"></ul>
+        <button type="button" class="pt-btn" id="ptSyncAll"><span data-ico="refresh" aria-hidden="true"></span>Update everything now</button>
+        <div class="pt-note" id="ptSyncNote" aria-live="polite"></div>
+      </div>
+      <div class="pt-ver" id="ptVer">Smartech Typing Tutor</div>
+    </div>
+  </div>
+
+  <!-- ================== POPUP: PICTURE AD (from ads.txt on GitHub) ================== -->
+  <div class="pt-adm" id="ptAdModal" role="dialog" aria-modal="true" aria-label="Announcement" hidden>
+    <div class="pt-adm-box">
+      <button type="button" class="pt-adm-x" id="ptAdClose" aria-label="Close">&times;</button>
+      <a id="ptAdLink" target="_blank" rel="noopener"><img id="ptAdImg" alt=""></a>
+    </div>
+  </div>
+
+  <!-- ================== MODAL: BUY / RENEW ================== -->
+  <div class="pt-modal" id="ptBuyModal" role="dialog" aria-modal="true" aria-labelledby="ptBuyTitle">
+    <div class="pt-modal-card pt-buycard">
+      <button type="button" class="pt-x" data-close aria-label="Close">&times;</button>
+      <h2 id="ptBuyTitle">Buy / Renew Software</h2>
+      <p>Typing course prices.</p>
+      <div class="pt-price-wrap"><table class="pt-price" id="ptPriceTable"></table></div>
+      <div class="pt-offer" id="ptOffer" hidden></div>
+      <div class="pt-set"><h3>How to buy or renew</h3><ol class="pt-how" id="ptHow"></ol></div>
+      <div class="pt-set pt-formbox" id="ptFormBox">
+        <h3>Fill your details</h3>
+        <ol class="pt-how">
+          <li>Open the details form below and fill in all your details.</li>
+          <li>After submitting, take a <b>screenshot</b> of the filled form.</li>
+          <li>Send the screenshot on WhatsApp to <b id="ptWaNum"></b>.</li>
+        </ol>
+        <div class="pt-buy-actions">
+          <a class="pt-btn" id="ptFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfCzPcUgy6hDPIqdE82Bn4U5UvS6H6VHehAO5bO7p_3aiFsCA/viewform?usp=header" target="_blank" rel="noopener" hidden>Open details form</a>
+          <a class="pt-btn pt-wa" id="ptWaBtn" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a>
+        </div>
+      </div>
+      <div class="pt-buy-actions">
+        <a class="pt-btn" href="activate.html">I have a code - Activate</a>
+        <a class="pt-btn ghost" href="contact.html">Contact to buy</a>
+      </div>
+      <div class="pt-ver" id="ptBuyContact"></div>
+    </div>
+  </div>
+
+  <!-- ================== MODAL: EXIT ================== -->
+  <div class="pt-modal" id="ptExitModal" role="dialog" aria-modal="true" aria-labelledby="ptExitTitle">
+    <div class="pt-modal-card sm">
+      <div class="pt-exit-ico"><span data-ico="close" aria-hidden="true"></span></div>
+      <h2 id="ptExitTitle">Exit Smartech Typing Tutor?</h2>
+      <p>Your results are already saved on this computer.</p>
+      <div class="pt-exit-actions">
+        <button type="button" class="pt-btn ghost" data-close>Stay</button>
+        <button type="button" class="pt-btn danger" id="ptExitNow">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  /* ============================================================
+     Icons (inline SVG, drawn in currentColor so every card/theme
+     can colour them). data-ico="name" placeholders are filled here.
+     ============================================================ */
+  var PT_ICONS = (function () {
+    function s(vb, body, w) {
+      return '<svg viewBox="' + vb + '" fill="none" stroke="currentColor" stroke-width="' + (w || 2) +
+        '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+    }
+    var T = ' fill="currentColor" fill-opacity=".13"';
+    return {
+      kbd:   s("0 0 32 32", '<rect x="3" y="8" width="26" height="16" rx="3.2"' + T + '/><path d="M8 13h.01M12 13h.01M16 13h.01M20 13h.01M24 13h.01M8 17h.01M24 17h.01" stroke-width="2.4"/><path d="M12 20.5h8"/>', 1.8),
+      target:s("0 0 32 32", '<circle cx="15" cy="17" r="11"' + T + '/><circle cx="15" cy="17" r="6.4"/><circle cx="15" cy="17" r="1.8" fill="currentColor"/><path d="M15 17 26 6M21 5.5h5.5V11"/>', 1.9),
+      doc:   s("0 0 32 32", '<path d="M8 3h11l6 6v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"' + T + '/><path d="M19 3v6h6"/><path d="M11 18l3.2 3.2L21 14.5"/><path d="M11 25.5h8"/>', 1.8),
+      book:  s("0 0 32 32", '<path d="M3 7.5c4.2-2 9-1.6 13 1.2V27c-4-2.8-8.8-3.2-13-1.2Z"' + T + '/><path d="M29 7.5c-4.2-2-9-1.6-13 1.2V27c4-2.8 8.8-3.2 13-1.2Z"' + T + '/><path d="M16 8.7V27"/>', 1.8),
+      play:  s("0 0 32 32", '<rect x="3" y="6" width="26" height="20" rx="5.5"' + T + '/><path d="M13.2 11.4 21 16l-7.8 4.6Z" fill="currentColor"/>', 1.8),
+      bars:  s("0 0 32 32", '<rect x="4" y="16" width="5.5" height="11" rx="1.5"' + T + '/><rect x="13.2" y="7" width="5.5" height="20" rx="1.5"' + T + '/><rect x="22.5" y="11.5" width="5.5" height="15.5" rx="1.5"' + T + '/><path d="M3 29.5h26"/>', 1.8),
+      gear:  s("0 0 32 32", '<circle cx="16" cy="16" r="8.5"/><circle cx="16" cy="16" r="3.4"/><g stroke-width="3.6"><path d="M16 5V3M16 29v-2M5 16H3M29 16h-2M8.2 8.2 6.8 6.8M25.2 25.2l-1.4-1.4M8.2 23.8l-1.4 1.4M25.2 6.8l-1.4 1.4"/></g>', 1.8),
+      cart:  s("0 0 32 32", '<path d="M3 5h4l3 14h15l3-10H8.5"' + T + '/><circle cx="12" cy="26" r="2"/><circle cx="23" cy="26" r="2"/>', 1.9),
+      close: s("0 0 32 32", '<path d="M8 8l16 16M24 8 8 24"/>', 2.8),
+      clock: s("0 0 32 32", '<circle cx="16" cy="17" r="11"' + T + '/><path d="M16 10.5V17l4.6 2.8"/><path d="M12.5 3.5h7M16 3.5V6"/>', 1.9),
+      refresh: s("0 0 24 24", '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/>', 2),
+      /* exam card pictures */
+      dome:  s("0 0 64 64", '<path d="M32 6v7"/><path d="M32 6.5h8v4.5h-8"/><path d="M17 31c0-10.5 6.5-17.5 15-17.5S47 20.5 47 31Z"' + T + '/><path d="M12 31h40"/><path d="M16 35.5v14M24 35.5v14M32 35.5v14M40 35.5v14M48 35.5v14"/><path d="M11 53.5h42M8 58.5h48"/>', 2.5),
+      scales:s("0 0 64 64", '<path d="M32 10v41"/><circle cx="32" cy="8" r="2.4" fill="currentColor"/><path d="M12 18h40"/><path d="M20 52h24M26 57h12"/><path d="M12 18 6 37M12 18l13 19"/><path d="M5 37h21c0 5.6-4.7 9-10.5 9S5 42.6 5 37Z"' + T + '/><path d="M52 18l-13 19M52 18l6 19"/><path d="M38 37h21c0 5.6-4.7 9-10.5 9S38 42.6 38 37Z"' + T + '/>', 2.5),
+      cap:   s("0 0 64 64", '<path d="M32 12 5 25l27 13 27-13Z"' + T + '/><path d="M15 31.5V44c0 4.4 7.6 8 17 8s17-3.6 17-8V31.5"/><path d="M59 25v18"/><circle cx="59" cy="46.5" r="2.4" fill="currentColor"/>', 2.5)
+    };
+  })();
+
+  // Round "badge" picture with the exam's initials between two laurel branches (for exams with no special picture)
+  function ptBadge(text) {
+    var fs = text.length > 3 ? 11 : text.length > 2 ? 13 : 16;
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="currentColor"/>' +
+      '<circle cx="32" cy="32" r="19" fill="none" stroke="#F2C14E" stroke-width="1.8"/>' +
+      '<g fill="none" stroke="#D9A21B" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="3.2 4.2"><path d="M13.5 41C8 32.5 9 21 17 12.5"/><path d="M50.5 41C56 32.5 55 21 47 12.5"/></g>' +
+      '<text x="32" y="' + (32 + fs * 0.36) + '" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="' + fs + '" fill="#fff">' + text + '</text></svg>';
+  }
+
+  document.querySelectorAll("[data-ico]").forEach(function (el) { el.innerHTML = PT_ICONS[el.getAttribute("data-ico")] || ""; });
+  document.querySelectorAll("[data-ico]").forEach(function (el) { el.style.display = "inline-flex"; });
+  </script>
+
+  <script>
+  /* ============================================================
+     Typing thoughts: a quote of the day to start with, then one new
+     thought every 8 s by itself (arrows to browse, never paused).
+     t = text, by = author (only for well-known sayings), l = language.
+     ============================================================ */
+  (function () {
+    var Q = [
+      { t: "Accuracy first, speed will follow." },
+      { t: "Every expert was once a beginner who kept practising." },
+      { t: "Fifteen minutes of focused typing every day beats three hours once a week." },
+      { t: "Don’t look at the keys — trust your fingers." },
+      { t: "Slow is smooth, smooth is fast." },
+      { t: "Mistakes are proof that you are trying. Fix them and move on." },
+      { t: "Your fingers remember what you repeat." },
+      { t: "Speed is the reward for patience, not for hurry." },
+      { t: "One more lesson today is one step closer to your exam." },
+      { t: "Consistency turns ordinary practice into extraordinary speed." },
+      { t: "Good posture, relaxed hands, steady rhythm — the secrets of fast typing." },
+      { t: "Today’s effort is tomorrow’s result." },
+      { t: "A calm mind types faster than a rushed one." },
+      { t: "Small daily progress adds up to big results." },
+      { t: "Don’t compare your speed with others. Beat your own record." },
+      { t: "Every key you learn is a skill you keep for life." },
+      { t: "The exam hall rewards the one who practised at home." },
+      { t: "Keep a steady rhythm and the words will come." },
+      { t: "Confidence comes from practice, not from luck." },
+      { t: "Ten lines today, ten more tomorrow — that is how champions are made." },
+      { t: "Finish every test you start and learn from every result." },
+      { t: "Eyes on the screen, mind on the next word." },
+      { t: "Every mock test you take is one less surprise on exam day." },
+      { t: "Hard work makes the keyboard feel like home." },
+      { t: "Practice makes perfect.", by: "Proverb" },
+      { t: "A journey of a thousand miles begins with a single step.", by: "Lao Tzu" },
+      { t: "Slow and steady wins the race.", by: "Aesop" },
+      { t: "अभ्यास से ही गति और शुद्धता आती है।", l: "hi" },
+      { t: "रोज़ थोड़ा अभ्यास, बड़ी सफलता की शुरुआत।", l: "hi" },
+      { t: "पहले शुद्धता, फिर रफ़्तार।", l: "hi" },
+      { t: "गलतियों से डरिए मत, उनसे सीखिए।", l: "hi" },
+      { t: "ਪਹਿਲਾਂ ਸ਼ੁੱਧਤਾ, ਫਿਰ ਰਫ਼ਤਾਰ।", l: "pa" },
+      { t: "ਰੋਜ਼ ਥੋੜ੍ਹਾ ਅਭਿਆਸ, ਵੱਡੀ ਕਾਮਯਾਬੀ ਦੀ ਸ਼ੁਰੂਆਤ।", l: "pa" },
+      { t: "ਗ਼ਲਤੀਆਂ ਤੋਂ ਨਾ ਡਰੋ, ਉਨ੍ਹਾਂ ਤੋਂ ਸਿੱਖੋ।", l: "pa" },
+      { t: "ਲਗਾਤਾਰ ਅਭਿਆਸ ਨਾਲ ਉਂਗਲਾਂ ਆਪਣੇ ਆਪ ਰਾਹ ਲੱਭ ਲੈਂਦੀਆਂ ਹਨ।", l: "pa" }
+    ];
+    var stack = document.getElementById("ptQStack");
+    if (!stack) return;
+    var bar = document.getElementById("ptQBar");
+    var EVERY = 8000;                                   // a new thought every 8 seconds, always
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+    // every thought sits in the same grid cell, so the box keeps the height of the longest one and never jumps
+    stack.innerHTML = Q.map(function (q, i) {
+      return '<figure class="pt-q" data-i="' + i + '" aria-hidden="true"><blockquote' + (q.l ? ' lang="' + q.l + '"' : "") + ">" + esc(q.t) + "</blockquote>" +
+        (q.by ? "<figcaption>\u2014 " + esc(q.by) + "</figcaption>" : "") + "</figure>";
+    }).join("");
+    var items = stack.children, n = Q.length, timer = null;
+
+    // start with a "quote of the day" that changes every calendar day
+    var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+    var cur = day % n;
+
+    function restartBar() {                             // the thin line under the thought shows the time until the next one
+      if (!bar) return;
+      bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    }
+    function show(i) {
+      cur = (i % n + n) % n;
+      for (var k = 0; k < items.length; k++) {
+        var on = k === cur;
+        items[k].classList.toggle("on", on);
+        items[k].setAttribute("aria-hidden", on ? "false" : "true");
+      }
+      restartBar();
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function go() {
+      stop();
+      if (document.hidden) return;                      // nobody is looking: wait
+      timer = setInterval(function () { show(cur + 1); }, EVERY);
+    }
+    document.getElementById("ptQPrev").addEventListener("click", function () { show(cur - 1); go(); });
+    document.getElementById("ptQNext").addEventListener("click", function () { show(cur + 1); go(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else { show(cur); go(); } });
+
+    show(cur);
+    go();
+  })();
+  </script>
+
+  <script>
+  /* ============================================================
+     Greeting, modals (settings / exit), settings content
+     ============================================================ */
+  (function () {
+    var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+    /* ---- greeting ---- */
+    function hello() {
+      var el = document.getElementById("ptHello"), nm = document.getElementById("ptSetName");
+      var n = "";
+      try { n = (window.SmartechProfile && SmartechProfile.getName()) || ""; } catch (e) {}
+      if (el) el.textContent = n ? "Welcome back, " + n : "";
+      if (nm) nm.textContent = n || "Not set yet";
+    }
+    document.addEventListener("DOMContentLoaded", hello);
+    document.addEventListener("smartech:profile-updated", hello);
+
+    /* ---- modals ---- */
+    var lastFocus = null;
+    function openModal(id) {
+      var m = document.getElementById(id); if (!m) return;
+      lastFocus = document.activeElement;
+      m.classList.add("open");
+      var f = m.querySelector("a, button:not([data-close]), [data-close]"); if (f) setTimeout(function () { f.focus(); }, 30);
+    }
+    function closeModals() {
+      document.querySelectorAll(".pt-modal.open").forEach(function (m) { m.classList.remove("open"); });
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    }
+    document.querySelectorAll(".pt-modal").forEach(function (m) {
+      m.addEventListener("mousedown", function (e) { if (e.target === m) closeModals(); });
+      m.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closeModals); });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModals(); });
+
+    /* ---- Buy / Renew (prices come from pricing.js) ---- */
+    function renderBuy() {
+      var G = window.SmartechContent && SmartechContent.pricing && SmartechContent.pricing();   // pricing.txt from GitHub
+      var P = G || window.SMARTECH_PRICING || { courses: [] }, cur = P.currency ? P.currency + " " : "";
+      var rows = (P.courses || []).map(function (c) {
+        return "<tr><td><b>" + esc(c.name) + "</b>" + (c.note ? "<small>" + esc(c.note) + "</small>" : "") + "</td>" +
+          "<td><em>Buy</em>" + cur + esc(c.buy) + "</td><td><em>Renew</em>" + cur + esc(c.renew) + "</td><td>" + esc(c.validity || "") + "</td></tr>";
+      }).join("");
+      document.getElementById("ptPriceTable").innerHTML =
+        "<thead><tr><th>Course</th><th>Buy price</th><th>Renew price</th><th>Validity</th></tr></thead><tbody>" + rows + "</tbody>";
+      var of = document.getElementById("ptOffer");
+      of.hidden = !P.offer; of.textContent = P.offer || "";
+      var D = window.SMARTECH_PRICING || {};
+      document.getElementById("ptHow").innerHTML = ((P.how && P.how.length ? P.how : D.how) || []).map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
+      // details form: Google Form link + WhatsApp number for the screenshot (GitHub file first, built-in pricing.js as fallback)
+      var F = P.form || {}, DF = D.form || {};
+      var formLink = String(F.link || DF.link || "").trim();
+      if (!/^https?:\/\//i.test(formLink)) formLink = "";
+      var wa = String(F.whatsapp || DF.whatsapp || "919530994404").replace(/[^0-9]/g, "");
+      var fb = document.getElementById("ptFormBtn");
+      fb.hidden = !formLink; fb.href = formLink || "#";
+      document.getElementById("ptWaBtn").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hello, I have filled the details form. Please find my screenshot attached.");
+      document.getElementById("ptWaNum").textContent = "+" + wa.replace(/^(\d{2})(\d{5})(\d{5})$/, "$1 $2 $3");
+      var c = (P.contact && (P.contact.text || P.contact.email || P.contact.phone)) ? P.contact : (D.contact || {});
+      document.getElementById("ptBuyContact").innerHTML = [c.text, c.phone, c.email].filter(Boolean).map(esc).join(" &middot; ");
+    }
+    document.getElementById("ptBuyBtn").addEventListener("click", function () {
+      renderBuy(); openModal("ptBuyModal");
+      // pick up newer prices from GitHub while the window is open (honours the 5-minute limit)
+      if (window.SmartechContent) SmartechContent.refresh("pricing").then(function (r) { if (r && r.changed) renderBuy(); });
+    });
+    document.addEventListener("smartech:content-updated", function (e) { if (e.detail && e.detail.kind === "pricing") renderBuy(); });
+
+    document.getElementById("ptSettingsBtn").addEventListener("click", function () { renderSync(); openModal("ptSettingsModal"); });
+    document.getElementById("ptExitBtn").addEventListener("click", function () { openModal("ptExitModal"); });
+    document.getElementById("ptExitNow").addEventListener("click", function () {
+      if (window.electronAPI && window.electronAPI.quit) window.electronAPI.quit(); else window.close();
+    });
+
+    /* ---- settings: name, theme, version ---- */
+    document.getElementById("ptSetNameBtn").addEventListener("click", function () {
+      closeModals();
+      try { localStorage.removeItem("smartechUserName"); } catch (e) {}
+      if (window.SmartechProfile) SmartechProfile.ensureCaptured();
+    });
+    (function themes() {
+      var box = document.getElementById("ptThemes"), api = window.SmartechTheme;
+      if (!box || !api) return;
+      api.keys.forEach(function (k) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "pt-sw"; b.title = api.meta[k].label; b.setAttribute("aria-label", api.meta[k].label + " theme");
+        b.style.background = api.meta[k].swatch; b.setAttribute("aria-pressed", String(api.get() === k));
+        b.addEventListener("click", function () {
+          api.set(k);
+          box.querySelectorAll(".pt-sw").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        });
+        box.appendChild(b);
+      });
+    })();
+    if (window.electronAPI && window.electronAPI.getAppInfo) {
+      window.electronAPI.getAppInfo().then(function (i) {
+        if (i && i.version) document.getElementById("ptVer").textContent = "Smartech Typing Tutor · Version " + i.version;
+      }).catch(function () {});
+    }
+
+    /* ---- settings: content updates (exercises, lessons, speed-test words, study material) ---- */
+    var UNIT = { exercises: "exercises", lessons: "lessons", words: "words", materials: "items", pricing: "courses", ads: "pictures" };
+    function renderSync() {
+      var C = window.SmartechContent, list = document.getElementById("ptSyncList");
+      if (!C || !list) return;
+      list.innerHTML = ["exercises", "lessons", "words", "materials", "pricing", "ads"].map(function (k) {
+        var s = C.status(k), ok = s.source === "github";
+        var line = ok ? "Updated " + C.ago(s.at) + (s.count ? " · " + s.count + " " + UNIT[k] : "")
+          : k === "exercises" ? "Not downloaded yet — connect to the internet once"
+          : "Using the list built into the app";
+        if (s.error && !ok) line += " (" + s.error + ")";
+        return '<li class="' + (ok ? "ok" : "") + '"><span class="d"></span><div><b>' + esc(s.name) + "</b><span>" + esc(line) + "</span></div></li>";
+      }).join("");
+    }
+    document.getElementById("ptSyncAll").addEventListener("click", function () {
+      var btn = this, note = document.getElementById("ptSyncNote");
+      btn.disabled = true; note.textContent = "Checking GitHub…";
+      SmartechContent.refreshAll({ force: true }).then(function (rs) {
+        btn.disabled = false; renderSync();
+        var bad = rs.filter(function (r) { return !r.ok; });
+        note.textContent = bad.length ? "Could not reach GitHub for: " + bad.map(function (r) { return SmartechContent.NAMES[r.kind]; }).join(", ") + (bad[0].error ? " (" + bad[0].error + ")" : "") + ". The saved copy is used."
+          : rs.some(function (r) { return r.changed; }) ? "✓ Updated — the newest content is now on this computer." : "✓ Everything is already up to date.";
+      });
+    });
+    document.addEventListener("smartech:content-updated", renderSync);
+  })();
+  </script>
+
+  <script>
+  /* ============================================================
+     Exam cards: one card per exam type defined in the GitHub exercises
+     file (### TEST blocks), with a button for every language of the exam.
+     ============================================================ */
+  (function () {
+    var E = window.SmartechExercises, T = window.SmartechTests, grid = document.getElementById("ptCards");
+    if (!E || !T || !grid) return;
+    var esc = T.esc, loading = true, drawn = false;
+    var PALETTE = ["blue", "amber", "green", "rose", "violet", "teal"];
+    var COLORS = PALETTE.concat(["sky"]);
+
+    var WAVE = '<svg class="pt-wave" viewBox="0 0 400 124" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path class="a" d="M0 0h400v68c-62 28-122 30-192 8S58 38 0 64Z"/><path class="b" d="M0 0h400v44c-72 30-132 36-202 14S52 20 0 40Z"/></svg>';
+
+    function langsOf(t, exs) {
+      if (t.langs && t.langs.length) return t.langs;
+      var out = [];
+      (exs || []).forEach(function (e) { if (e.lang && out.indexOf(e.lang) === -1) out.push(e.lang); });
+      if (!out.length && t.lang) out.push(t.lang);
+      return out;
+    }
+    function statusOf(t, langs) {
+      if (T.followsLanguage(t)) {
+        var ok = langs.filter(function (L) { return T.langUnlocked(t, L); });
+        return ok.length ? { cls: "open", label: "Free · " + ok.join(" + ") + " activated" }
+                         : { cls: "lock", label: "🔒 Activate " + (langs.join(" / ") || "a language") };
+      }
+      if (!T.needsCode(t)) return { cls: "free", label: "Free" };
+      if (T.isUnlocked(t)) {
+        var d = (typeof getActivationInfo === "function") ? getActivationInfo(t.code).daysLeft : null;
+        return { cls: "open", label: d === null || d === undefined ? "✓ Unlocked" : "✓ " + d + (d === 1 ? " day left" : " days left") };
+      }
+      var inf = (typeof getActivationInfo === "function") ? getActivationInfo(t.code) : {};
+      return { cls: "lock", label: inf.expired ? "🔒 Expired" : "🔒 Code needed" };
+    }
+    function pickIcon(t) {
+      var k = String(t.icon || "").toLowerCase();
+      if (k === "badge" || PT_ICONS[k] && /^(dome|scales|cap)$/.test(k)) return k;
+      var s = (t.id + " " + t.name).toLowerCase();
+      if (/court|phhc|judic|\blaw\b/.test(s)) return "scales";
+      if (/\buni\b|univers|college|school|educat|agri|academ/.test(s)) return "cap";
+      if (/\bssc\b|rrb|railway|bank|ibps|cgl|chsl|upsc|\bnda\b|army/.test(s)) return "badge";
+      return "dome";
+    }
+    function initials(t) {
+      var n = String(t.name || t.id || "").trim(), first = n.split(/\s+/)[0] || "";
+      if (/^[A-Z0-9]{2,5}$/.test(first)) return first;
+      var w = n.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+      return esc(w.slice(0, 3).map(function (x) { return x.charAt(0).toUpperCase(); }).join("") || "TT");
+    }
+    function quick(t) {
+      var parts = [t.minutes + " min"];
+      if (T.isWordTest(t)) parts.push(T.requiredWords(t) + " words");
+      else { var w = T.requiredWpm(t); if (w) parts.push(w + " WPM"); }
+      if (t.accuracy) parts.push(t.accuracy + "% accuracy");
+      return parts.join(" · ");
+    }
+    function langLabel(L) { return L === "Punjabi" ? "ਪੰਜਾਬੀ Typing" : L ? L + " Typing" : "Start Typing Test"; }
+
+    function card(t, i) {
+      var exs = E.testExercises(t.id), langs = langsOf(t, exs), st = statusOf(t, langs);
+      var color = COLORS.indexOf(t.color) > -1 ? t.color : PALETTE[i % PALETTE.length];
+      var ik = pickIcon(t), icon = ik === "badge" ? ptBadge(initials(t)) : PT_ICONS[ik];
+      var href = "testexercises.html?id=" + encodeURIComponent(t.id);
+      var name = String(t.name || t.id).trim();
+      var el = document.createElement("article");
+      el.className = "pt-card c-" + color;
+      el.innerHTML = WAVE +
+        '<span class="pt-state ' + st.cls + '">' + esc(st.label) + "</span>" +
+        '<a class="pt-head" href="' + href + '" aria-label="' + esc(name) + ' — all exercises">' +
+          '<span class="pt-ico">' + icon + "</span>" +
+          '<h2 class="pt-name">' + esc(name) + "</h2>" +
+          '<span class="pt-pill">' + esc(t.subtitle || "Typing Test") + "</span></a>" +
+        '<p class="pt-meta">' + esc(quick(t)) + "</p>" +
+        '<div class="pt-langs">' + (langs.length ? langs : [""]).map(function (L) {
+          var h = href + (L && langs.length > 1 ? "&lang=" + encodeURIComponent(L) : "");
+          return '<a class="pt-lang" href="' + h + '" aria-label="' + esc(name) + (L ? " — " + esc(L) : "") + ' typing test">' +
+                 PT_ICONS.kbd + "<span>" + esc(langLabel(L)) + "</span></a>";
+        }).join("") + "</div>";
+      return el;
+    }
+
+    function render() {
+      var tests = (E.tests() || []).filter(function (t) { return t.active !== false; });
+      if (!tests.length) {
+        if (loading || drawn) return;                       // keep the loading placeholders (or the last cards) on screen
+        grid.innerHTML = '<div class="pt-empty"><b>' + (navigator.onLine === false ? "You are offline" : "No exams are available yet") + "</b>" +
+          (navigator.onLine === false ? "Connect to the internet once so the exams can download. After that they work offline too."
+                                      : "Ask your institute to add the exams, then open Settings &rarr; Update everything now.") + "</div>";
+        return;
+      }
+      drawn = true;
+      var TOP = 4, more = document.getElementById("ptMoreCards"), wrap = document.getElementById("ptMoreWrap");
+      grid.innerHTML = ""; more.innerHTML = "";
+      grid.classList.toggle("many", tests.length >= 4);   // four exams: slimmer cards, four to a row
+      tests.forEach(function (t, i) { (i < TOP ? grid : more).appendChild(card(t, i)); });
+      // only four course types show at a time; the rest sit under "More Typing Courses"
+      var extra = tests.length - TOP;
+      wrap.hidden = extra <= 0;
+      document.getElementById("ptMoreLbl").textContent = "More Typing Courses (" + Math.max(extra, 0) + ")";
+    }
+
+    (function () {
+      var btn = document.getElementById("ptMoreBtn"), more = document.getElementById("ptMoreCards");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var open = more.hidden;               // hidden now -> opening
+        more.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.classList.toggle("open", open);
+        if (open) more.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    })();
+
+    render();
+    E.refresh().then(function () { loading = false; render(); });
+    document.addEventListener("smartech:content-updated", function () { /* exams come from exercises.js */ });
+  })();
+
+  // Keep lessons, speed-test words and study material fresh while the computer is online,
+  // so they are already saved for the days it is offline.
+  if (window.SmartechContent) SmartechContent.warm();
+  </script>
+
+  <script>
+  /* ============================================================
+     Home page script: hidden Manage panel + Today's Top 10
+     ============================================================ */
+
+  // ---- Secret shortcut: type "manage" anywhere on the dashboard to
+  // open/close the Manage Exercises panel below. Ignored while focus is
+  // in a text field, so it never interferes with typing elsewhere on
+  // the page. ----
+  (function () {
+    const TRIGGER = "manage";
+    let buffer = "";
+    document.addEventListener("keydown", (e) => {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key.length !== 1) return; // ignore Shift, Enter, Tab, etc.
+      buffer = (buffer + e.key.toLowerCase()).slice(-TRIGGER.length);
+      if (buffer === TRIGGER) {
+        const panel = document.getElementById("typing-importance");
+        if (panel) {
+          const opening = panel.style.display === "none";
+          panel.style.display = opening ? "block" : "none";
+          if (opening) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        buffer = "";
+      }
+    });
+  })();
+
+  // ---- Exercise manager ----
+  // The exercise lists themselves are handled by exercises.js (GitHub file,
+  // cached on the device). This panel only manages the download and any
+  // extra exercises added on this computer, which survive every re-download.
+  const MODE_LABEL = { both: 'Chunk + Long', chunk: 'Chunk only', paragraph: 'Long only' };
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderCustomExercises() {
+    const info = document.getElementById('exerciseSourceInfo');
+    if (info) {
+      info.textContent = 'Downloaded from GitHub: ' + SmartechExercises.remoteCount() + ' exercises.';
+    }
+    const container = document.getElementById('exerciseListCustom');
+    if (!container) return;
+    const list = SmartechExercises.custom.list();
+    container.innerHTML = list.map((ex, i) => `
+        <div class="card">
+          <b>${i + 1}. ${escapeHTML(ex.title)}</b> <small>(${escapeHTML(ex.lang)} - ${MODE_LABEL[ex.mode] || MODE_LABEL.both})</small>
+          <p>${escapeHTML((ex.text || '').slice(0, 100))}...</p>
+          <button class="delete-btn" data-index="${i}">Delete</button>
+        </div>`).join('');
+
+    container.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', () => deleteExercise(Number(btn.dataset.index)));
+    });
+  }
+
+  function addExercise() {
+    const lang = document.getElementById('exerciseLang').value;
+    const mode = document.getElementById('exerciseMode').value;
+    const titleEl = document.getElementById('exerciseTitle');
+    const textEl = document.getElementById('exerciseText');
+    const title = titleEl.value.trim();
+    const text = textEl.value.trim();
+    if (!title || !text) return alert('Both fields required');
+
+    SmartechExercises.custom.add({ lang, mode, title, text });
+    titleEl.value = '';
+    textEl.value = '';
+    renderCustomExercises();
+  }
+
+  function deleteExercise(index) {
+    SmartechExercises.custom.remove(index);
+    renderCustomExercises();
+  }
+
+  function deleteAllExercises() {
+    SmartechExercises.custom.clear();
+    renderCustomExercises();
+  }
+
+  async function loadExercisesFromUrl() {
+    const urlInput = document.getElementById('exerciseFileUrl');
+    const url = urlInput ? urlInput.value.trim() : '';
+    if (!url) return alert('Please enter a valid file URL!');
+    const ok = await SmartechExercises.refresh({ force: true, url });
+    if (!ok) return alert('❌ Failed to load exercises. Check your URL or file format.');
+    renderCustomExercises();
+  }
+
+  function loadExercisesFromFile() {
+    const fileInput = document.getElementById('exerciseFile');
+    if (!fileInput || !fileInput.files || !fileInput.files[0]) return alert('Select a file first');
+    const reader = new FileReader();
+    reader.onload = e => {
+      const added = SmartechExercises.custom.importText(e.target.result || '');
+      if (!added) alert('No exercises found. Each one needs a header like "### English" followed by the text between two --- lines.');
+      renderCustomExercises();
+    };
+    reader.readAsText(fileInput.files[0], 'utf-8');
+  }
+
+  // ---- Lessons / speed-test words / study material (content-sync.js) ----
+  function renderContentSources() {
+    const C = window.SmartechContent;
+    const input = document.getElementById('contentBaseUrl');
+    const list = document.getElementById('contentSourceInfo');
+    if (!C || !list) return;
+    if (input) input.value = C.baseUrl() === C.sourceUrl('lessons').replace(/lessons\.txt$/, '') && !localStorage.getItem('smartechContentBase') ? '' : C.baseUrl();
+    list.innerHTML = ['lessons', 'words', 'materials', 'pricing', 'ads'].map(k => {
+      const s = C.status(k);
+      const state = s.source === 'github' ? 'downloaded ' + C.ago(s.at) + ' (' + s.count + ')'
+                  : 'built-in copy in use' + (s.error ? ' – ' + s.error : '');
+      return '<li><code>' + escapeHTML(s.url) + '</code> – ' + escapeHTML(state) + '</li>';
+    }).join('');
+  }
+  function saveContentBase() {
+    const v = (document.getElementById('contentBaseUrl').value || '').trim();
+    SmartechContent.setBase(v);
+    updateContentNow();
+  }
+  function resetContentBase() {
+    SmartechContent.setBase('');
+    updateContentNow();
+  }
+  function updateContentNow(btn) {
+    if (btn) btn.disabled = true;
+    return SmartechContent.refreshAll({ force: true }).then(rs => {
+      if (btn) btn.disabled = false;
+      renderContentSources();
+      renderCustomExercises();
+      const bad = rs.filter(r => !r.ok);
+      if (bad.length) alert('Could not download: ' + bad.map(r => SmartechContent.NAMES[r.kind] + (r.error ? ' (' + r.error + ')' : '')).join(', '));
+    });
+  }
+  document.addEventListener('smartech:content-updated', renderContentSources);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const urlInput = document.getElementById('exerciseFileUrl');
+    if (urlInput) urlInput.value = SmartechExercises.getSourceUrl();
+    renderCustomExercises();
+    renderContentSources();
+    SmartechExercises.refresh().then(renderCustomExercises);
+    loadLeaderboard();
+  });
+
+  // Basic copy-protection for this commercial software (kept from the
+  // original app). This is a UX deterrent only, not real security.
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', e => {
+    if (
+      e.key === 'F12' ||
+      (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase()))
+    ) {
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  async function loadLeaderboard() {
+
+    const status = document.getElementById("leaderboardStatus");
+    const table = document.getElementById("leaderboardTable");
+    const body = document.getElementById("leaderboardBody");
+
+    if (!window.SmartechSheet || !SmartechSheet.isConfigured()) {
+        status.textContent = "Leaderboard unavailable.";
+        return;
+    }
+
+    try {
+
+        const data = await SmartechSheet.getTodayLeaderboard();
+
+        const list = Array.isArray(data.sample) ? data.sample : [];
+
+        if (!list.length) {
+            status.textContent = "No qualified students today.";
+            return;
+        }
+
+        status.style.display = "none";
+        table.style.display = "table";
+
+        const rankBadge = (i) => {
+            const rankClass = i < 3 ? ` rank-${i + 1}` : "";
+            return `<span class="rank-badge${rankClass}">${i + 1}</span>`;
+        };
+
+        body.innerHTML = list.map((s, i) => `
+            <tr>
+                <td>${rankBadge(i)}</td>
+                <td>${escapeHTML(s.name)}</td>
+                <td>${escapeHTML(s.language)}</td>
+                <td>${s.speed} WPM</td>
+                <td>${s.accuracy}%</td>
+            </tr>
+        `).join("");
+
+    } catch (err) {
+        console.error(err);
+        status.textContent = "Unable to load leaderboard.";
+    }
+
+  }
+  </script>
+
+</div>
+  <script>
+  /* Picture popup: one random picture from ads.txt each time the Dashboard opens
+     (ads.txt  show: always | daily | session). Skipped when offline or when there is nothing to show. */
+  (function () {
+    var C = window.SmartechContent, box = document.getElementById("ptAdModal");
+    if (!C || !C.ads || !box) return;
+    var img = document.getElementById("ptAdImg"), link = document.getElementById("ptAdLink"), shown = false;
+    function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+    function close() { box.hidden = true; document.removeEventListener("keydown", onKey); }
+    function onKey(e) { if (e.key === "Escape") close(); }
+    function pick(d) {
+      var last = ls("smartechAdLast"), list = d.ads.filter(function (a) { return a.image !== last; });
+      if (!list.length) list = d.ads;                       // only one picture: show it every time
+      return list[Math.floor(Math.random() * list.length)];
+    }
+    function tryShow() {
+      if (shown) return true;
+      var d = C.ads(); if (!d) return false;
+      var today = new Date().toISOString().slice(0, 10);
+      if (d.show === "daily" && ls("smartechAdDay") === today) return true;
+      if (d.show === "session") { try { if (sessionStorage.getItem("smartechAdSeen")) return true; } catch (e) {} }
+      var ad = pick(d), probe = new Image();
+      shown = true;
+      probe.onload = function () {                           // only open the popup when the picture really loaded
+        img.src = ad.image; img.alt = ad.alt || "";
+        if (ad.link) { link.href = ad.link; link.style.cursor = "pointer"; } else { link.removeAttribute("href"); link.style.cursor = "default"; }
+        box.hidden = false; document.addEventListener("keydown", onKey);
+        ls("smartechAdLast", ad.image); ls("smartechAdDay", today);
+        try { sessionStorage.setItem("smartechAdSeen", "1"); } catch (e) {}
+      };
+      probe.onerror = function () { shown = false; };       // offline / bad address: no popup
+      probe.src = ad.image;
+      return true;
+    }
+    document.getElementById("ptAdClose").addEventListener("click", close);
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    function start() {
+      var had = tryShow();                                  // cached list first = instant popup
+      C.refresh("ads").then(function () { if (!had) tryShow(); });
+    }
+    // wait for the student's name (first launch shows the welcome window first)
+    function ready() { return !window.SmartechProfile || !SmartechProfile.isSet || SmartechProfile.isSet(); }
+    function go() { if (ready()) setTimeout(start, 600); else document.addEventListener("smartech:profile-updated", function once() { document.removeEventListener("smartech:profile-updated", once); setTimeout(start, 800); }); }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  })();
+  </script>
+
+</body>
+</html>

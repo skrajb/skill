@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="protect.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Skill Consultancy | Smartech Typing Tutor</title>
+<script src="themes.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="consultancy.css">
+<script src="profile.js"></script>
+</head>
+<body class="cs-body">
+
+<a class="shell-back" href="index.html">&larr; Dashboard</a>
+
+<div class="cs-main">
+
+  <!-- ===== Hero ===== -->
+  <header class="cs-hero">
+    <div class="cs-hero-in">
+      <h1 id="csTitle">Typing Skill Consultancy<span class="cs-caret" aria-hidden="true"></span></h1>
+      <p class="cs-lede">Book a one-to-one session with a Smartech typing trainer. Tell us your exam, your goal and your current speed, and leave with a clear plan.</p>
+      <ul class="cs-facts" id="csFacts">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+          <span>English, Punjabi and Hindi</span>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="cs-wrap">
+
+    <!-- ===== Booking ===== -->
+    <section class="cs-panel" id="csBook" aria-labelledby="csPickH">
+
+      <div class="cs-pick">
+        <h2 class="cs-h" id="csPickH"><span class="cs-step" aria-hidden="true">1</span>Choose a day and time</h2>
+        <p class="cs-intro" id="csIntro" hidden></p>
+
+        <div id="csLoading" class="cs-skel-wrap" aria-live="polite">
+          <p class="cs-sr">Loading available times</p>
+          <div class="cs-skel-head"></div>
+          <div class="cs-skel-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div id="csError" class="cs-state" hidden>
+          <p class="cs-state-h">We couldn't load the available times.</p>
+          <p>Check your internet connection and try again.</p>
+          <button type="button" class="cs-ghost" id="csRetry">Try again</button>
+        </div>
+
+        <div id="csEmpty" class="cs-state" hidden>
+          <p class="cs-state-h" id="csEmptyH">No appointments are open right now.</p>
+          <p id="csEmptyP"></p>
+        </div>
+
+        <div id="csPicker" hidden>
+          <div class="cs-cal-head">
+            <button type="button" class="cs-nav" id="csPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="cs-month" id="csMonth" aria-live="polite"></div>
+            <button type="button" class="cs-nav" id="csNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="cs-grid" id="csGrid" role="group" aria-label="Days"></div>
+
+          <h3 class="cs-times-h" id="csTimesH"></h3>
+          <p class="cs-tz" id="csTz"></p>
+          <div id="csTimes"></div>
+        </div>
+      </div>
+
+      <div class="cs-side" id="csSide">
+        <h2 class="cs-h"><span class="cs-step" aria-hidden="true">2</span>Your details</h2>
+
+        <div class="cs-summary" id="csSummary" aria-live="polite"></div>
+
+        <form id="csForm" novalidate autocomplete="on">
+          <div class="cs-row">
+            <div class="cs-field">
+              <label for="csName">Full name</label>
+              <input id="csName" name="name" type="text" maxlength="80" autocomplete="name" required>
+              <div class="cs-err" id="csNameErr" role="alert"></div>
+            </div>
+            <div class="cs-field">
+              <label for="csPhone">Mobile number</label>
+              <input id="csPhone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required>
+              <div class="cs-err" id="csPhoneErr" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="cs-field">
+            <label for="csEmail">Email <span class="cs-opt-t">(optional, for a confirmation)</span></label>
+            <input id="csEmail" name="email" type="email" maxlength="100" autocomplete="email">
+            <div class="cs-err" id="csEmailErr" role="alert"></div>
+          </div>
+
+          <div class="cs-field">
+            <label for="csGoal">What do you need help with?</label>
+            <select id="csGoal" name="goal" required>
+              <option value="">Choose one</option>
+              <option>Preparing for a government typing exam</option>
+              <option>Improving my typing speed</option>
+              <option>Improving my accuracy</option>
+              <option>Learning typing from the beginning</option>
+              <option>Choosing the right course</option>
+              <option>Something else</option>
+            </select>
+            <div class="cs-err" id="csGoalErr" role="alert"></div>
+          </div>
+
+          <div class="cs-row">
+            <fieldset class="cs-field cs-fs">
+              <legend>Typing languages <span class="cs-opt-t">(optional)</span></legend>
+              <div class="cs-opts">
+                <label class="cs-pill"><input type="checkbox" name="lang" value="English"><span>English</span></label>
+                <label class="cs-pill"><input type="checkbox" name="lang" value="Punjabi"><span>Punjabi</span></label>
+                <label class="cs-pill"><input type="checkbox" name="lang" value="Hindi"><span>Hindi</span></label>
+              </div>
+            </fieldset>
+            <div class="cs-field">
+              <label for="csSpeed">Current typing speed</label>
+              <select id="csSpeed" name="speed">
+                <option value="">Not sure</option>
+                <option>Have not typed before</option>
+                <option>Under 20 WPM</option>
+                <option>20 to 30 WPM</option>
+                <option>30 to 40 WPM</option>
+                <option>Over 40 WPM</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="cs-field cs-fs">
+            <legend>How would you like to meet?</legend>
+            <div class="cs-opts" id="csModes"></div>
+            <div class="cs-err" id="csModeErr" role="alert"></div>
+          </fieldset>
+
+          <div class="cs-field">
+            <label for="csNotes">Anything else we should know? <span class="cs-opt-t">(optional)</span></label>
+            <textarea id="csNotes" name="notes" rows="3" maxlength="500" placeholder="For example: your exam date, or the keyboard layout you use"></textarea>
+          </div>
+
+          <div class="cs-hp" aria-hidden="true"><label>Website<input id="csHp" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="cs-formnote" id="csFormNote" role="alert" hidden></div>
+
+          <button type="submit" class="cs-submit" id="csSubmit">Book appointment</button>
+          <p class="cs-fine">We'll use your number only to contact you about this appointment.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Confirmation ===== -->
+    <section class="cs-panel cs-done" id="csDone" hidden aria-live="polite"></section>
+
+    <!-- ===== What the session covers ===== -->
+    <section class="cs-cover" aria-labelledby="csCoverH">
+      <h2 class="cs-sr" id="csCoverH">What the session covers</h2>
+      <div>
+        <h3>A skill check</h3>
+        <p>You type a short passage and we measure your net speed, your accuracy and the mistakes you keep repeating.</p>
+      </div>
+      <div>
+        <h3>Exam guidance</h3>
+        <p>The pass rule and test pattern for exams such as PSSSB, PHHC and PAU, and which of our tests to practise for them.</p>
+      </div>
+      <div>
+        <h3>A practice plan</h3>
+        <p>A weekly routine built from the lessons and speed tests in Smartech Typing Tutor, fitted to your exam date.</p>
+      </div>
+    </section>
+
+    <!-- ===== Manage ===== -->
+    <section class="cs-manage" aria-labelledby="csManageH">
+      <div class="cs-manage-t">
+        <h2 id="csManageH">Check or cancel an appointment</h2>
+        <p>Enter the reference from your confirmation and the mobile number you booked with.</p>
+      </div>
+      <div class="cs-manage-b">
+        <form id="csFind" novalidate>
+          <div class="cs-row">
+            <div class="cs-field">
+              <label for="csRef">Reference</label>
+              <input id="csRef" type="text" maxlength="20" placeholder="TSC-ABC123" autocomplete="off">
+            </div>
+            <div class="cs-field">
+              <label for="csFindPhone">Mobile number</label>
+              <input id="csFindPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off">
+            </div>
+          </div>
+          <button type="submit" class="cs-ghost" id="csFindBtn">Find my appointment</button>
+        </form>
+        <div id="csFound" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="consultancy-config.js"></script>
+<script src="consultancy.js"></script>
+</body>
+</html>
