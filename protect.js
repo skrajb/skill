@@ -84,9 +84,9 @@
     if (ctrl && (k === "u" || k === "s")) return stop(e);
     if (ctrl && k === "p" && !allowPrint) return stop(e);
 
-    if (ctrl && (k === "c" || k === "x" || k === "insert")) return stop(e);     // copy / cut
-    if (ctrl && k === "a") { if (inField) return; return stop(e); }               // select all
-    if (ctrl && k === "v") { if (inField) return; return stop(e); }               // paste
+ //   if (ctrl && (k === "c" || k === "x" || k === "insert")) return stop(e);     // copy / cut
+//    if (ctrl && k === "a") { if (inField) return; return stop(e); }               // select all
+//    if (ctrl && k === "v") { if (inField) return; return stop(e); }               // paste
     if (e.shiftKey && k === "insert") { if (inField) return; return stop(e); }    // paste
     if (e.shiftKey && k === "delete") return stop(e);                              // cut
     // shift + arrow / home / end would extend a selection in the typing box
