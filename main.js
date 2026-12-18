@@ -99,7 +99,7 @@ function createWindow() {
       const k = String(input.key || "").toLowerCase();
       const cc = input.control || input.meta;
       const onPrintPage = /printexercise\.html/i.test(mainWindow.webContents.getURL());
-      if ((cc && ["c", "x", "a", "u", "s", "insert"].includes(k)) ||
+      if ((cc && ["", "x", "a", "u", "s", "insert"].includes(k)) ||
           (input.shift && ["delete"].includes(k)) ||
           (cc && k === "p" && !onPrintPage) ||
           (!isDev && k === "f12")) {
